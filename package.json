@@ -1,0 +1,34 @@
+{
+  "name": "lokal-market-admin",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1",
+    "build": "next build",
+    "start": "next start --hostname 127.0.0.1",
+    "lint": "eslint .",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "node --test --test-concurrency=1 tests/dashboard.test.mjs tests/customers.test.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "5.3.1",
+    "lucide-react": "0.577.0",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.5.1",
+    "playwright-core": "1.66.0",
+    "tailwindcss": "4.3.5",
+    "typescript": "5.9.3"
+  }
+}
