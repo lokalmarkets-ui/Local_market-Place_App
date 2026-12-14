@@ -34,19 +34,18 @@ The current hosted ledger has not been read in this session. Confirm versions 1â
 | 6b | Provider admin directory | [20261214090200_provider_admin_directory.sql](migration-candidates/20261214090200_provider_admin_directory.sql) | Provider/business foundation | Narrow AAL2 definer projection for ADM-03; PGlite permission, data-boundary, search and cursor checks passed. Keep outside CLI migration discovery pending consolidated approval |
 | 6c | Business admin directory | [20261214090300_business_admin_directory.sql](migration-candidates/20261214090300_business_admin_directory.sql) | Provider/business foundation | AAL2 business projection with aggregate branch/staff counts and guarded operating-state mutation; PGlite permission, aggregation, audit and state-validation checks passed. Keep outside CLI migration discovery pending consolidated approval |
 | 6d | Admin overview aggregates | [20261214090400_admin_overview_metrics.sql](migration-candidates/20261214090400_admin_overview_metrics.sql) | Identity, provider/business, verification | AAL2 Super Admin only aggregate of customers, providers and verification states for ADM-01; excludes unavailable booking and financial metrics. PGlite authorization and count checks passed |
-| 7 | Services and pricing | `services-draft.sql` | Catalog; geography where service areas are scoped | Review SQL only; update skill mapping FKs to Phase 08 `skill_categories` |
+| 7 | Services and booking configuration | [20261214090500_service_booking_configuration.sql](migration-candidates/20261214090500_service_booking_configuration.sql) | Catalog and geography foundations | AAL2 service directory/save RPCs, active category/skill/live-area guards, booking validation, append-only versions, public active-only visibility and versioned global rules. PGlite checks pass; UI and hosted integration pending |
 | 8 | Provider service and coverage | `provider-services-draft.sql`, `location-links-draft.sql` | Provider/business; services; geography | Review SQL only; composite scope constraints and owner isolation need validation |
-| 9 | Booking configuration | `booking-draft.sql` | Services; provider coverage; live geography mappings | Review SQL only; immutable version/audit and booking-eligibility validation pending |
-| 10 | Booking operations and history | No deployable draft | Booking configuration; customers; provider services | Schema and RLS design required |
-| 11 | Payments, refunds and chargebacks | No deployable draft | Bookings; idempotent payment event ledger | Schema, gateway boundary, RLS and local security tests required; no real transaction execution |
-| 12 | Commissions, subscriptions and payouts | No deployable draft | Bookings; captured payment ledger; provider/business | Schema, append-only accounting and settlement idempotency tests required |
-| 13 | Promotions and entitlements | No deployable draft | Catalog/services; subscription plans | Schema and publication authorization required |
-| 14 | Reviews and moderation | No deployable draft | Completed booking | One-review constraints, moderation audit and visibility policies required |
-| 15 | Support conversations and notifications | No deployable draft | Customer/provider identities; optional booking | Participant isolation, delivery attempts and provider integration boundaries required |
-| 16 | Disputes and risk | No deployable draft | Bookings; payments; support | Restricted access, evidence retention and audited transitions required |
-| 17 | CMS and platform settings | No deployable draft | Admin roles/permissions | Versioned publication, secret references and public/private settings separation required |
-| 18 | Analytics, reports and exports | No deployable draft | Read models from approved operational tables | Least-privilege aggregates, export audit and bounded pagination required |
-| 19 | Roles, audit and compliance extensions | Foundation exists; no remaining-domain migration | All domains | Add explicit permissions, append-only audit coverage and retention rules after permission review |
+| 9 | Booking operations and history | No deployable draft | Service configuration; provider coverage; customers | Schema and RLS design required |
+| 10 | Payments, refunds and chargebacks | No deployable draft | Bookings; idempotent payment event ledger | Schema, gateway boundary, RLS and local security tests required; no real transaction execution |
+| 11 | Commissions, subscriptions and payouts | No deployable draft | Bookings; captured payment ledger; provider/business | Schema, append-only accounting and settlement idempotency tests required |
+| 12 | Promotions and entitlements | No deployable draft | Catalog/services; subscription plans | Schema and publication authorization required |
+| 13 | Reviews and moderation | No deployable draft | Completed booking | One-review constraints, moderation audit and visibility policies required |
+| 14 | Support conversations and notifications | No deployable draft | Customer/provider identities; optional booking | Participant isolation, delivery attempts and provider integration boundaries required |
+| 15 | Disputes and risk | No deployable draft | Bookings; payments; support | Restricted access, evidence retention and audited transitions required |
+| 16 | CMS and platform settings | No deployable draft | Admin roles/permissions | Versioned publication, secret references and public/private settings separation required |
+| 17 | Analytics, reports and exports | No deployable draft | Read models from approved operational tables | Least-privilege aggregates, export audit and bounded pagination required |
+| 18 | Roles, audit and compliance extensions | Foundation exists; no remaining-domain migration | All domains | Add explicit permissions, append-only audit coverage and retention rules after permission review |
 
 ## Validation gates for the consolidated batch
 

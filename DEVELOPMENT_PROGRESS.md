@@ -291,6 +291,12 @@ The [hosted security suite](docs/PHASE_04_SECURITY_TESTING.md) passed after corr
 - Added `tests/geography-admin-pglite.mjs`; it passed role/AAL2 denials, all four hierarchy levels, pincode validation, update, city archive parent guard and audit. The initial candidate test identified missing enum casts and a projection domain/text mismatch; both were corrected before the passing run.
 - After the final ADM-09 UI change, both geography PGlite tests passed; TypeScript, targeted ESLint and production build passed; `tests/locations.test.mjs` passed (1 test, 0 failures) at 390, 768, 1024, 1280, 1440 and 1920 px. Authenticated hosted rendering remains unverified.
 
+### ADM-10 service and booking database candidate — 14 December 2026
+
+- Added `docs/migration-candidates/20261214090500_service_booking_configuration.sql` outside active Supabase migration discovery. It defines normalized services, skill and live-area links, booking slots, public active-only service reads, bounded AAL2 admin directory, transactional service save/archive, idempotent per-service locking, append-only configuration snapshots, audit capture, and versioned global booking rules.
+- Service creation/edit always verifies active catalog parents and skills. Location assignments lock the mapping and its hierarchy rows and reject inactive/archived coverage. Active services require live coverage and valid booking slots; no external payment transaction or real payout is implemented.
+- Added `tests/service-booking-pglite.mjs`; it passed permission/AAL2 denial, active-only public visibility, inactive skill/category/location rejection, duplicate prevention, booking schedule constraints, archived-service irreversibility, immutable history, rule validation, and audit checks. UI wiring, TypeScript/build for this candidate, and hosted migration remain pending.
+
 ## Supabase connection and full verification continuation — 14 December 2026
 
 - The user supplied the approved reference, URL and publishable key. Created Git-ignored `.env.testing.local` with those public connection values and exact project guard values. Its `SUPABASE_DATABASE_URL` and privileged `LOKAL_TEST_SUPABASE_SECRET_KEY` remain blank. `.env.local` and `supabase/.temp/project-ref` were not changed and still point to the original project.
