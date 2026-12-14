@@ -20,7 +20,7 @@ Source: [approved UI reference](reference/Lokal_Market_UI_Screens_Patkar_Infotec
 | ADM-06 | Private Document Review | 50 | Synthetic demo · [Desktop](screenshots/adm-06-1440.png) · [Mobile](screenshots/adm-06-390.png) |
 | ADM-07 | Service Categories Management | 51 | Auth-gated catalog read and category RPC mutation; hosted integration not verified |
 | ADM-08 | Skills / Service Attributes | 52 | Auth-gated skill and attribute paths; hosted integration not verified |
-| ADM-09 | Cities / Localities / Pincodes | 53 | Demo · [Desktop](screenshots/adm-09-1440.png) · [Mobile](screenshots/adm-09-390.png) |
+| ADM-09 | Cities / Localities / Pincodes | 53 | Auth-gated geography reads and transactional CRUD prepared; hosting pending |
 | ADM-10 | Service / Booking Configuration | 54 | Demo · [Desktop](screenshots/adm-10-1440.png) · [Mobile](screenshots/adm-10-390.png) |
 | ADM-11 | Booking Operations List | 55 | Preview route · shared operational table · live integration pending |
 | ADM-12 | Booking Detail / Intervention | 56 | Preview route · shared intervention form · live integration pending |

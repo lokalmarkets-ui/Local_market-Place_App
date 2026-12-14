@@ -284,6 +284,13 @@ The [hosted security suite](docs/PHASE_04_SECURITY_TESTING.md) passed after corr
 - Added a secured live dashboard path that fails closed on RPC errors and omits synthetic approvals, revenue, bookings and subscriptions, which have no operational tables yet. The existing local preview remains available only with auth disabled.
 - Added `tests/overview-pglite.mjs`; disposable tests passed AAL2 Super Admin authorization, role denial and aggregate counts across customer, provider and verification rows. TypeScript, targeted ESLint and production build passed after this change. `tests/dashboard.test.mjs` passed (1 test, 0 failures) against the local production server.
 
+### ADM-09 geography integration preparation — 14 December 2026
+
+- Extended the local geography migration candidate with an AAL2/`locations.manage` tree projection and atomic save/archive RPC covering cities, service zones, localities and pincode mappings. Existing parent locks, immutable hierarchy, duplicate/FK constraints, inactive/archive rules, `locations.publish`, RLS and audit triggers remain enforced.
+- Connected the secured ADM-09 route to the tree RPC and editor save action. Database errors fail closed. Provider/customer counts display as unavailable because no links exist. Demo mode remains unchanged when auth is disabled.
+- Added `tests/geography-admin-pglite.mjs`; it passed role/AAL2 denials, all four hierarchy levels, pincode validation, update, city archive parent guard and audit. The initial candidate test identified missing enum casts and a projection domain/text mismatch; both were corrected before the passing run.
+- After the final ADM-09 UI change, both geography PGlite tests passed; TypeScript, targeted ESLint and production build passed; `tests/locations.test.mjs` passed (1 test, 0 failures) at 390, 768, 1024, 1280, 1440 and 1920 px. Authenticated hosted rendering remains unverified.
+
 ## Supabase connection and full verification continuation — 14 December 2026
 
 - The user supplied the approved reference, URL and publishable key. Created Git-ignored `.env.testing.local` with those public connection values and exact project guard values. Its `SUPABASE_DATABASE_URL` and privileged `LOKAL_TEST_SUPABASE_SECRET_KEY` remain blank. `.env.local` and `supabase/.temp/project-ref` were not changed and still point to the original project.

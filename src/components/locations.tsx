@@ -2,11 +2,13 @@
 
 import { ChevronDown, MapPin, Pencil, Plus, Search, X } from "lucide-react";
 import { useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { statistics, zones } from "../data/dashboard";
 import { clean, coverage, createPlace, hierarchy, levels, validateLocation, type Level, type Place } from "../data/locations";
 import { useCatalog } from "./catalog-session";
 import { AdminLayout } from "./admin-layout";
 import { DataTable, EmptyState } from "./dashboard-ui";
+import { saveAdminGeography } from "../app/admin/locations/actions";
 
 const tabs:Record<Level,string>={City:"Cities","Service Zone":"Service zones",Locality:"Localities",Pincode:"Pincodes"};
 const columns:Record<Level,string[]>={
@@ -17,8 +19,10 @@ const columns:Record<Level,string[]>={
 };
 const size=3;
 
-export function Locations({secured}:{secured:boolean}) {
-  const {places:rows,setPlaces:setRows}=useCatalog();
+export function Locations({secured,initialPlaces,loadError}:{secured:boolean;initialPlaces?:Place[];loadError?:string}) {
+  const {places:demoRows,setPlaces:setDemoRows}=useCatalog();
+  const rows=secured?(initialPlaces??[]):demoRows;
+  const router=useRouter();
   const [level,setLevel]=useState<Level>("Service Zone");
   const [scope,setScope]=useState("");
   const [status,filter]=useState("All");
@@ -29,6 +33,7 @@ export function Locations({secured}:{secured:boolean}) {
   const [confirming,confirm]=useState(false);
   const [error,warn]=useState("");
   const [message,notify]=useState("");
+  const [saving,setSaving]=useState(false);
   const dialog=useRef<HTMLDialogElement>(null);
   const cities=rows.filter(r=>r.level==="City");
   const children=(id:string)=>rows.filter(r=>r.parent===id);
@@ -54,15 +59,25 @@ export function Locations({secured}:{secured:boolean}) {
     warn("");confirm(false);notify("");
     dialog.current?.showModal();
   }
-  function submit() {
+  async function submit() {
     if(!draft) return;
     const next={...draft,name:clean(draft.name),state:clean(draft.state),parent:parents[levels.indexOf(level)-1]??""};
     const problem=validateLocation(rows,next);
     if(problem){warn(problem);return;}
     if(!confirming){warn("");confirm(true);return;}
+    if(secured){
+      setSaving(true);warn("");
+      try {
+        await saveAdminGeography({level,id:next.id,parent:next.parent,state:next.state,name:next.name,
+          active:next.active,availability:next.availability,archive:next.archived});
+        reset(level);notify("Saved to the location database");router.refresh();dialog.current?.close();
+      } catch(error) { warn(error instanceof Error?error.message:"Location could not be saved."); }
+      finally { setSaving(false); }
+      return;
+    }
     const saved={...next,id:next.id||crypto.randomUUID()};
     const updated=editing?rows.map(r=>r.id===saved.id?saved:r):[...rows,saved];
-    setRows(updated);
+    setDemoRows(updated);
     reset(level);
     const index=updated.filter(r=>r.level===level).indexOf(saved);
     setPage(Math.floor(index/size)+1);
@@ -79,14 +94,19 @@ export function Locations({secured}:{secured:boolean}) {
     </select><ChevronDown size={14}/></label>;
   const scopeRow=rows.find(r=>r.id===scope);
   const legacyZone=zones.find(z=>z===scopeRow?.name && scopeRow.parent==="ahm")??"All Zones";
-  const pending=!scopeRow || scope==="ahm" || legacyZone!=="All Zones" ? statistics[legacyZone].pending : 0;
+  const pending=secured?0:!scopeRow || scope==="ahm" || legacyZone!=="All Zones" ? statistics[legacyZone].pending : 0;
+
+  if(loadError) return <AdminLayout activePage="locations" secured zone="All Zones" onZoneChange={()=>{}} pending={0}>
+    <section className="loc"><header className="loc-line"><div><h1>Cities, Localities &amp; Pincodes</h1></div></header>
+      <p role="alert">{loadError}</p></section>
+  </AdminLayout>;
 
   return <AdminLayout activePage="locations" secured={secured} zone={legacyZone} onZoneChange={z=>reset(level,z==="All Zones"?"":z===zones[1]?"west":"east")}
     locationSelector={selector} pending={pending}>
     <section className="loc">
       <header className="loc-line"><div><h1>Cities, Localities &amp; Pincodes</h1>
-        <p>Demo only · Synthetic pincodes and launch statuses do not confirm real service coverage.</p></div>
-        <button className="loc-main" onClick={()=>open()}><Plus size={16}/> Add {level}</button>
+        <p>{secured?"Live location records · Service-provider/customer counts are not connected.":"Demo only · Synthetic pincodes and launch statuses do not confirm real service coverage."}</p></div>
+        {!loadError&&<button className="loc-main" onClick={()=>open()}><Plus size={16}/> Add {level}</button>}
       </header>
       <div className="loc-line">
         <div className="loc-tabs">{levels.map(k=><button key={k} aria-pressed={k===level}
@@ -102,8 +122,8 @@ export function Locations({secured}:{secured:boolean}) {
         </select>
         <button onClick={()=>reset(level)}>Reset filters</button>
       </div>
-      {message && <div role="status">{message}</div>}
-      {visible.length ? <>
+      {loadError&&<p role="alert">{loadError}</p>}{message && <div role="status">{message}</div>}
+      {loadError?null:visible.length ? <>
         <DataTable label={tabs[level]} columns={columns[level]}>
           {visible.map(({item,path})=>{
             const [town,zone,area]=path;
@@ -125,8 +145,8 @@ export function Locations({secured}:{secured:boolean}) {
                 {children(town.id).length} zones · {localities.length} localities</button>:
                 level==="Pincode"?editor:<>{[...new Set(pins.map(r=>r.name))].join(", ")||"No pincodes"}
                   {level==="Service Zone" && <button className="loc-link" onClick={()=>reset("Locality",item.id)}>View localities</button>}</>}</td>
-              <td>{counts.providers}
-                <small>{counts.customers} customers</small></td>
+              <td>{secured?"—":counts.providers}
+                <small>{secured?"provider links unavailable":counts.customers+" customers"}</small></td>
               <td><span data-coverage={state}>{state}</span></td>
             </tr>;
           })}
@@ -141,7 +161,7 @@ export function Locations({secured}:{secured:boolean}) {
         {draft && <form onSubmit={e=>{e.preventDefault();submit();}}>
           <div className="loc-line"><h2 id="loc-title">{confirming?"Confirm":editing?"Edit":"Add"} {level}</h2>
             <button type="button" aria-label="Close" onClick={()=>dialog.current?.close()}><X size={16}/></button></div>
-          <p>Simulated only · Changes reset on refresh.</p>
+          <p>{secured?"Changes are saved to the database after authorization.":"Simulated only · Changes reset on refresh."}</p>
           {confirming ? <div><strong>{draft.archived?"Archive":editing?"Update":"Create"} {draft.name}?</strong>
             <p>{draft.archived?"All descendants will be read-only and unavailable. Associated records stay linked.":
               [...parents.map(id=>rows.find(r=>r.id===id)?.name),draft.state,draft.active?draft.availability:"Inactive"].filter(Boolean).join(" · ")}</p></div> :
@@ -158,8 +178,8 @@ export function Locations({secured}:{secured:boolean}) {
               <label>{level==="Pincode"?"Pincode":level+" name"}<input maxLength={level==="Pincode"?12:60}
                 inputMode={level==="Pincode"?"numeric":"text"} required value={draft.name}
                 onChange={e=>{edit({...draft,name:e.target.value});warn("");}}/></label>
-              {level==="City" && <label className="loc-check"><input type="checkbox" checked={draft.active}
-                onChange={e=>edit({...draft,active:e.target.checked})}/> Active city</label>}
+              <label className="loc-check"><input type="checkbox" checked={draft.active}
+                onChange={e=>edit({...draft,active:e.target.checked})}/> {level==="City"?"Active city":"Active"}</label>
               <label>Service availability<select value={draft.availability}
                 onChange={e=>edit({...draft,availability:e.target.value as Place["availability"]})}>
                 <option>Live</option><option>Pilot</option><option>Disabled</option>
@@ -170,8 +190,8 @@ export function Locations({secured}:{secured:boolean}) {
             {level==="City" && editing && !confirming && <button type="button" onClick={()=>{
               edit({...rows.find(r=>r.id===draft.id)!,archived:true});warn("");confirm(true);
             }}>Archive city</button>}
-            <button type="button" onClick={()=>dialog.current?.close()}>Cancel</button>
-            <button className="loc-main">{confirming?"Confirm simulation":"Review changes"}</button>
+          <button type="button" disabled={saving} onClick={()=>dialog.current?.close()}>Cancel</button>
+            <button className="loc-main" disabled={saving}>{saving?"Saving…":confirming?(secured?"Save changes":"Confirm simulation"):"Review changes"}</button>
           </div>
         </form>}
       </dialog>
