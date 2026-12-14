@@ -12,7 +12,7 @@ Source: [approved UI reference](reference/Lokal_Market_UI_Screens_Patkar_Infotec
 
 | Screen | Title | PDF page | Status |
 | --- | --- | --- | --- |
-| ADM-01 | Overview Dashboard | 45 | Implemented · local preview |
+| ADM-01 | Overview Dashboard | 45 | Auth-gated live aggregate candidate; booking and financial metrics unavailable until those domains are implemented |
 | ADM-02 | Customer Management | 46 | Auth-gated live identity/status read and audited status mutation; booking/contact/location data unavailable in current schema |
 | ADM-03 | Provider / Worker Management | 47 | Auth-gated live directory and visibility mutation prepared; candidate migration pending |
 | ADM-04 | Business Management | 48 | Auth-gated live business directory and operating-state mutation prepared; candidate migration pending |

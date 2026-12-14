@@ -2,13 +2,46 @@
 
 import { ArrowRight, Check, FlaskConical, X } from "lucide-react";
 import { useRef, useState } from "react";
+import Link from "next/link";
 import { demoProviders, formatCount, formatINR, statistics, type Provider, type Zone } from "../data/dashboard";
 import { AdminLayout } from "./admin-layout";
 import { DataTable, EmptyState, StatCard, StatusBadge } from "./dashboard-ui";
 
 const columns = ["Provider", "Type", "Verification status", "Subscription plan", "Action"];
 
-export function Dashboard({ secured }: { secured: boolean }) {
+export type OverviewMetrics={customers:number;individuals:number;businesses:number;pending:number;reviewing:number;resubmission:number;generatedAt:string};
+
+export function Dashboard({secured,liveMetrics,loadError}:{secured:boolean;liveMetrics?:OverviewMetrics;loadError?:string}) {
+  if(secured) return <LiveDashboard metrics={liveMetrics} loadError={loadError}/>;
+  return <DashboardDemo />;
+}
+
+function LiveDashboard({metrics,loadError}:{metrics?:OverviewMetrics;loadError?:string}) {
+  if(loadError||!metrics) return <AdminLayout secured activePage="dashboard" zone="All Zones" onZoneChange={()=>{}} pending={0}>
+    <section className="page-heading"><div><h1>LOKAL MARKET — Admin Overview</h1><p>Live platform aggregates</p></div></section>
+    <p role="alert">{loadError??"Live overview metrics are unavailable. No preview metrics were loaded."}</p>
+  </AdminLayout>;
+  return <AdminLayout secured activePage="dashboard" zone="All Zones" onZoneChange={()=>{}} pending={metrics.pending}>
+    <div className="page-heading"><div><h1>LOKAL MARKET <span>— Admin Overview</span></h1>
+      <p>Live identity, provider and verification aggregates.</p></div></div>
+    <dl className="stat-grid" aria-label="Live marketplace overview">
+      <StatCard label="Total Customers" value={formatCount(metrics.customers)} detail="Current customer accounts"/>
+      <StatCard label="Workers & Professionals" value={formatCount(metrics.individuals)} detail="Provider records"/>
+      <StatCard label="Businesses" value={formatCount(metrics.businesses)} detail="Business provider records"/>
+      <StatCard label="Verification Pending" value={formatCount(metrics.pending)} detail={`${metrics.reviewing} in review · ${metrics.resubmission} resubmission`}/>
+    </dl>
+    <section className="activity" aria-labelledby="activity-title">
+      <div className="activity-heading"><div><h2 id="activity-title">Verification queue</h2>
+        <p>Detailed cases open in the verification module. Booking and financial tables are not yet available.</p></div>
+        <Link className="queue-button" href="/admin/verification">Open Verification Queue ({metrics.pending}) <ArrowRight size={15}/></Link>
+      </div>
+      <EmptyState title="Activity feed unavailable" detail="No event feed is connected to the current backend schema."/>
+      <p className="provider-checks">Metrics generated {new Date(metrics.generatedAt).toLocaleString("en-IN")}</p>
+    </section>
+  </AdminLayout>;
+}
+
+function DashboardDemo() {
   const [zone, setZone] = useState<Zone>("All Zones");
   const [providers, setProviders] = useState(demoProviders);
   const [queueOnly, setQueueOnly] = useState(false);
@@ -33,7 +66,7 @@ export function Dashboard({ secured }: { secured: boolean }) {
     review.current?.showModal();
   }
 
-  return <AdminLayout secured={secured} zone={zone} onZoneChange={setZone} pending={pending}>
+  return <AdminLayout secured={false} zone={zone} onZoneChange={setZone} pending={pending}>
     <div className="page-heading">
       <div><h1>LOKAL MARKET <span>— Admin Overview</span></h1>
         <p>Centralized metrics across customers, providers and subscriptions.</p></div>
