@@ -1,18 +1,22 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { ArrowLeft, ChevronRight, Pencil, Plus, Search, X } from "lucide-react";
 import { AdminLayout } from "./admin-layout";
 import { DataTable, EmptyState } from "./dashboard-ui";
 import { colors, icons, normalizeName, saveCategory, states, type Category } from "../data/categories";
 import { useCatalog } from "./catalog-session";
 import { statistics, type Zone } from "../data/dashboard";
+import { persistCatalogCategory } from "../app/admin/categories/actions";
 
 const size = 6;
 type Action = "Add" | "Edit" | "Activate" | "Deactivate" | "Archive";
 
-export function CategoryManagement({secured}: {secured:boolean}) {
+export function CategoryManagement({secured,initialRows,loadError}: {secured:boolean;initialRows?:Category[];loadError?:string}) {
   const {rows,setRows} = useCatalog();
+  const sourceRows = secured ? (initialRows ?? []) : rows;
+  const router = useRouter();
   const [zone,setZone] = useState<Zone>("All Zones");
   const [parent,setParent] = useState<Category|null>(null);
   const [page,setPage] = useState(1);
@@ -22,9 +26,10 @@ export function CategoryManagement({secured}: {secured:boolean}) {
   const [error,warn] = useState("");
   const [action,setAction] = useState<Action>("Add");
   const [draft,setDraft] = useState<Category|null>(null);
+  const [saving,setSaving] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
-  const siblings = rows.filter(r => r.parent === (parent?.id ?? null));
-  const children = (r:Category) => rows.filter(c => c.parent === r.id);
+  const siblings = sourceRows.filter(r => r.parent === (parent?.id ?? null));
+  const children = (r:Category) => sourceRows.filter(c => c.parent === r.id);
   const matches = siblings.filter(r => (filter==="Total" || filter===r.status) &&
     [r.name,r.description,...children(r).map(c => c.name)].join(" ").toLowerCase().includes(normalizeName(query).toLowerCase()));
   const pages = Math.max(1, Math.ceil(matches.length/size));
@@ -43,29 +48,41 @@ export function CategoryManagement({secured}: {secured:boolean}) {
     setAction(kind); warn(""); notify("");
     dialog.current?.showModal();
   }
-  function save(data:FormData) {
+  async function save(data:FormData) {
     if (!draft || locked) return;
     const item:Category = editing ? {...draft,name:String(data.get("name")),description:String(data.get("description")).trim(),
       icon:data.get("icon") as Category["icon"],color:data.get("color") as Category["color"]} :
       {...draft,status:action==="Archive" ? "Archived" : action==="Activate" ? "Active" : "Inactive"};
     const order = editing ? Number(data.get("order")) : position;
     try {
-      setRows(saveCategory(rows,item,order));
+      const updated = saveCategory(sourceRows,item,order);
+      if (secured) {
+        setSaving(true);
+        await persistCatalogCategory({...item,position:order});
+      }
+      if (!secured) setRows(updated);
       reset(parent);
       setPage(Math.ceil(order/size));
-      notify("Demo saved · "+normalizeName(item.name)+" · "+item.status+" · Order "+order);
+      notify((secured ? "Saved" : "Demo saved")+" · "+normalizeName(item.name)+" · "+item.status+" · Order "+order);
       dialog.current?.close();
+      if (secured) router.refresh();
     } catch (e) {
       warn(e instanceof Error ? e.message : "Unable to save changes.");
+    } finally {
+      setSaving(false);
     }
   }
+
+  if (secured && loadError) return <AdminLayout activePage="categories" secured={secured} zone={zone} onZoneChange={setZone} pending={statistics[zone].pending}>
+    <section className="cat"><h1>Service Categories Management</h1><p role="alert">{loadError}</p></section>
+  </AdminLayout>;
 
   return <AdminLayout activePage="categories" secured={secured} zone={zone} onZoneChange={setZone} pending={statistics[zone].pending}>
     <section className="cat">
       {parent && <button className="cat-link" onClick={() => reset(null)}><ArrowLeft size={15}/> All service categories</button>}
       <header className="cat-row">
         <div><h1>{parent ? parent.name+" · Subcategories" : "Service Categories Management"}</h1>
-          <p>Demo catalog · All zones · Simulated changes reset on refresh.</p>
+          <p>{secured ? "Live catalog · Changes are written to the protected database." : "Demo catalog · All zones · Simulated changes reset on refresh."}</p>
           {parent && parent.status!=="Active" && <p>Parent {parent.status.toLowerCase()} · All subcategories are hidden from customers.</p>}
         </div>
         {!locked && <button className="cat-primary" onClick={() => open("Add")}><Plus size={16}/> Add {subject}</button>}
@@ -92,7 +109,7 @@ export function CategoryManagement({secured}: {secured:boolean}) {
             const summary = (parent ? [r] : list).reduce((sum,c) => ({
               services:sum.services+c.services,providers:sum.providers+c.providers
             }),{services:0,providers:0});
-            const counts = summary.services+" services · "+summary.providers+" providers";
+            const counts = secured ? "Service totals pending" : summary.services+" services · "+summary.providers+" providers";
             const toggle = r.status==="Active" ? "Deactivate" : "Activate";
             return <tr key={r.id}>
               <td>{String(siblings.indexOf(r)+1).padStart(2,"0")}</td>
@@ -121,7 +138,7 @@ export function CategoryManagement({secured}: {secured:boolean}) {
         {draft && <form key={draft.id+action} onSubmit={e => {e.preventDefault(); save(new FormData(e.currentTarget));}}>
           <div className="cat-row"><h2 id="cat-title">{action} {subject}</h2>
             <button type="button" aria-label="Close" onClick={() => dialog.current?.close()}><X size={18}/></button></div>
-          <p>Demo only · {parent ? "Parent: "+parent.name : "Top-level category"}</p>
+          <p>{secured ? "Protected catalog · " : "Demo only · "}{parent ? "Parent: "+parent.name : "Top-level category"}</p>
           {editing ? <>
             <label>Name<input name="name" required maxLength={60} defaultValue={draft.name} onChange={() => warn("")}/></label>
             <label>Description<textarea name="description" maxLength={180} defaultValue={draft.description}/></label>
@@ -138,7 +155,7 @@ export function CategoryManagement({secured}: {secured:boolean}) {
           <div className="cat-row">
             {action==="Edit" && <button type="button" className="cat-link" onClick={() => {setAction("Archive"); warn("");}}>Archive</button>}
             <button type="button" className="cat-cancel" onClick={() => dialog.current?.close()}>Cancel</button>
-            <button className="cat-primary">{editing ? "Save demo" : "Confirm "+action.toLowerCase()}</button>
+            <button className="cat-primary" disabled={saving}>{saving ? "Saving…" : editing ? (secured ? "Save changes" : "Save demo") : "Confirm "+action.toLowerCase()}</button>
           </div>
         </form>}
       </dialog>

@@ -2,7 +2,7 @@ import { normalizeName, type Category } from "./categories";
 
 export const types = ["Text","Number","Dropdown","Multiple selection","Yes or No"] as const;
 export type Definition = {
-  id:string; kind:"Skill"|"Attribute"; name:string; description:string; category:string;
+  id:string; entityId?:string; kind:"Skill"|"Attribute"; name:string; description:string; category:string;
   child:string; status:Category["status"]; providers:number;
   type:typeof types[number]; options:string[]; required:boolean;
 };

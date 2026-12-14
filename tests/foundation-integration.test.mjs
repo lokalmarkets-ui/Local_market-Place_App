@@ -10,7 +10,7 @@ import { createClient } from "@supabase/supabase-js";
 
 // Keep fixture writes away from the original development project.
 const originalProject = "upzkgzhhumieymhxsaeo";
-const isolatedProject = "sevctykxyfeojtmcqska";
+const isolatedProject = "xohrzvjhtqdxfqvdzomx";
 const testProject = process.env.LOKAL_TEST_SUPABASE_PROJECT_REF;
 const phaseSeven = process.env.LOKAL_TEST_PHASE === "07";
 if (phaseSeven && testProject !== isolatedProject) throw new Error("Isolated Phase 07 target required");

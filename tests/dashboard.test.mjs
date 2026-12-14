@@ -52,9 +52,9 @@ test("ADM-01 viewport layout and local approval workflow", async () => {
     await page.getByLabel("City and zone").selectOption("West Zone");
     assert.equal(await page.getByText("7,210", { exact: true }).count(), 1);
     assert.equal(await page.getByText("Rameshbhai Patel").count(), 0);
-    await page.getByLabel("Notifications", { exact: true }).click();
+    await page.getByRole("banner").locator('summary[aria-label="Notifications"]').click();
     await page.getByText(/21 demo providers/).waitFor();
-    await page.getByLabel("Notifications", { exact: true }).click();
+    await page.getByRole("banner").locator('summary[aria-label="Notifications"]').click();
     await page.getByLabel("Super Admin profile", { exact: true }).click();
     await page.getByText("Local demo session").waitFor();
     await page.getByLabel("Super Admin profile", { exact: true }).click();

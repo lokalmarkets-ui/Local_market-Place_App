@@ -5,7 +5,7 @@ import { notFound, redirect } from "next/navigation";
 import { createSupabaseServerClient } from "./server";
 
 export function adminAuthEnabled() {
-  return !hostedPreview() && process.env.LOKAL_ADMIN_AUTH_ENABLED === "true";
+  return !hostedPreview() && (process.env.VERCEL === "1" || process.env.LOKAL_ADMIN_AUTH_ENABLED === "true");
 }
 
 export function requireAdminAuthEnabled() {

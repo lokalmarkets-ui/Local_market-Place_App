@@ -66,3 +66,23 @@ Use six-item pages for category siblings. Reset cursors when scope or filters ch
 ## Next approval boundary
 
 Before a separately approved Phase 09 deployment, verify isolated target sevctykxyfeojtmcqska, organization cwxttbzcxviumucuyrjy, Singapore, all three ledger entries and the protected baseline. Preserve four suspended and banned identities, their historical references, 179 audit events and the private provider-kyc bucket. Compare baseline evidence separately from new permission audit events. Never require an empty testing project or reset it. Exclude upzkgzhhumieymhxsaeo, legacy drafts, seeds and unrelated changes. Run a dry run scoped to the two reviewed files. No hosted execution took place in Phase 08.
+
+## Workspace recheck — 14 December 2026
+
+Phase 08 was already implemented in this checkout. The three earlier foundation migrations and both Phase 08 migrations are present; none were edited. The report, contracts and migration design above predate this recheck.
+
+| Check | Actual result |
+| --- | --- |
+| GitHub synchronization | Local `HEAD` and cached `origin/main` both resolve to `ad271daf08cb573665f42210496ea3c36f5773ae`. A live `git ls-remote` could not connect to GitHub, so current remote synchronization is unverified. The working tree already contains staged project changes. |
+| Previous Vercel deployment | Unverified. Vercel CLI is unavailable and no deployment record is present in this workspace. |
+| Migration inventory | Five local migrations found, including the three foundation migrations and two Phase 08 migrations. No hosted ledger was queried. |
+| Disposable PostgreSQL Phase 08 suite | Passed on a temporary PostgreSQL 17.12 loopback cluster after allowing the child process to create its restricted token. All five migrations, catalog/provider security cases, audit protection and two-session locking checks passed. |
+| TypeScript | Passed (`npm.cmd run typecheck`). |
+| ESLint | Passed (`npm.cmd run lint`). |
+| Production build | Passed after removing only the generated `.next` directory and rebuilding sequentially. The NUL-filled diagnostic state was stale/corrupt generated output; Next.js 16.5.1 compiled and generated all current routes successfully. |
+| ADM-01 through ADM-10 browser regression | Passed all 10 suites sequentially against the production server on port 3015. ADM-10 had initially timed out because port 3000 was occupied by an unresponsive process; targeting the explicit healthy local server resolved it. |
+| Authenticated Supabase project inventory | Returned only `ogddcrzqlkolkkmxxzea`, not the approved target `sevctykxyfeojtmcqska`. The approved target could not be verified; remote deployment was correctly skipped. |
+| Earlier local security regressions | `node tests/phase01-scratch.mjs` passed foundation, provider/business/verification, catalog, skills, links, location and booking draft security suites. |
+| Hosted writes or migration deployment | None performed. |
+
+Live frontend integration remains disabled. The Vercel deployment and live GitHub synchronization remain unverified.

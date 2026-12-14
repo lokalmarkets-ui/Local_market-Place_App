@@ -2,7 +2,7 @@ import "server-only";
 import { createHash, timingSafeEqual } from "node:crypto";
 
 export function hostedPreview() {
-  return process.env.VERCEL === "1" || process.env.LOKAL_PREVIEW_REQUIRED === "1";
+  return process.env.LOKAL_PREVIEW_REQUIRED === "1";
 }
 
 function digest(value: string) {

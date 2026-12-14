@@ -1,10 +1,12 @@
 "use client";
 
-import { FlaskConical, ImageIcon, X } from "lucide-react";
+import { FlaskConical, ImageIcon, Search, X } from "lucide-react";
 import { useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { type Zone, statistics } from "../data/dashboard";
 import { AdminLayout } from "./admin-layout";
 import { DataTable, EmptyState, StatCard } from "./dashboard-ui";
+import { setProviderVisibility } from "../app/admin/providers/actions";
 
 const providers = [
   { id: "PRO-4410", name: "Ramesh Patel", type: "Freelance", trade: "Electrical & AC",
@@ -28,7 +30,74 @@ function duration(minutes: number) {
   return hours ? `${hours}h ${minutes % 60}m` : `${minutes}m`;
 }
 
-export function ProviderManagement({ secured }: { secured: boolean }) {
+export type ProviderDirectoryRow={
+  id:string;name:string;kind:"worker"|"professional"|"business";accountStatus:string;providerStatus:string;
+  available:boolean;visible:boolean;onboarding:number;createdAt:string;
+};
+
+export function ProviderManagement({secured,initialProviders,loadError}:{secured:boolean;initialProviders?:ProviderDirectoryRow[];loadError?:string}) {
+  if(secured) return <LiveProviderManagement rows={initialProviders??[]} loadError={loadError}/>;
+  return <ProviderDemo />;
+}
+
+function LiveProviderManagement({rows,loadError}:{rows:ProviderDirectoryRow[];loadError?:string}) {
+  const [type,setType]=useState("all");
+  const [status,setStatus]=useState("all");
+  const [query,setQuery]=useState("");
+  const [busy,setBusy]=useState("");
+  const [error,setError]=useState(loadError??"");
+  const [message,setMessage]=useState("");
+  const [providers,setProviders]=useState(rows);
+  const router=useRouter();
+  const scoped=providers.filter(p=>(type==="all" || (type==="business"?p.kind==="business":p.kind!=="business")) &&
+    (status==="all" || (status==="visible"?p.visible:!p.visible)) &&
+    (p.name.toLowerCase().includes(query.trim().toLowerCase()) || p.id.toLowerCase().includes(query.trim().toLowerCase())));
+  async function toggle(row:ProviderDirectoryRow){
+    setBusy(row.id);setError("");
+    try{
+      await setProviderVisibility(row.id,!row.visible);
+      setProviders(previous=>previous.map(item=>item.id===row.id?{...item,visible:!item.visible}:item));
+      setMessage(`${row.name} marketplace visibility updated.`);
+      router.refresh();
+    }catch(e){setError(e instanceof Error?e.message:"Visibility could not be updated.");}
+    finally{setBusy("");}
+  }
+  const active=providers.filter(p=>p.accountStatus==="active"&&p.providerStatus==="active").length;
+  return <AdminLayout activePage="providers" secured zone="All Zones" onZoneChange={()=>{}} pending={0}
+    locationSelector={<span className="city-control">All service areas</span>}>
+    <div className="page-heading provider-heading"><div><h1>Provider Availability &amp; Directory</h1>
+      <p>Live provider records · Visibility changes require an authorized AAL2 administrator.</p></div></div>
+    <dl className="stat-grid provider-stats">
+      <StatCard label="Providers" value={String(providers.length)} detail="Current directory page" />
+      <StatCard label="Active Accounts" value={String(active)} detail="Provider and owner active" />
+      <StatCard label="Marketplace Visible" value={String(providers.filter(p=>p.visible).length)} detail="Visibility flag only" />
+      <StatCard label="Setup Incomplete" value={String(providers.filter(p=>p.onboarding<100).length)} detail="Onboarding progress" />
+    </dl>
+    <div className="provider-toolbar">
+      <div className="provider-filters" role="group" aria-label="Provider type">
+        {[ ["All","all"],["Individuals","individual"],["Businesses","business"] ].map(([label,value])=><button key={value} aria-pressed={type===value} onClick={()=>setType(value)}>{label}</button>)}
+      </div>
+      <div className="provider-filters" role="group" aria-label="Marketplace visibility">
+        {[ ["All visibility","all"],["Visible","visible"],["Hidden","hidden"] ].map(([label,value])=><button key={value} aria-pressed={status===value} onClick={()=>setStatus(value)}>{label}</button>)}
+      </div>
+      <label className="provider-result"><Search size={16}/><input type="search" aria-label="Search providers" placeholder="Search name or ID" value={query} onChange={e=>setQuery(e.target.value)}/></label>
+      <p>Showing {scoped.length} of {providers.length} loaded records</p>
+    </div>
+    {error && <p role="alert">{error}</p>}{message && <p role="status">{message}</p>}
+    {loadError ? null : scoped.length ? <DataTable columns={["Provider","Type","Account / Provider status","Onboarding","Marketplace visibility"]} label="Live provider directory">
+      {scoped.map(row=><tr key={row.id}>
+        <th scope="row"><div className="provider-identity"><span className="provider-avatar"><ImageIcon size={17}/></span><div>{row.name}<small>{row.id}</small></div></div></th>
+        <td>{row.kind==="business"?"Business":row.kind==="professional"?"Professional":"Worker"}</td>
+        <td>{row.accountStatus} / {row.providerStatus}</td>
+        <td>{row.onboarding}%</td>
+        <td><button className="provider-secondary" disabled={busy===row.id || row.accountStatus!=="active" || row.providerStatus!=="active"}
+          onClick={()=>toggle(row)}>{busy===row.id?"Saving…":row.visible?"Hide from marketplace":"Show in marketplace"}</button></td>
+      </tr>)}
+    </DataTable>:<EmptyState title="No providers found" detail="Change the type, visibility or search filters."/>}
+  </AdminLayout>;
+}
+
+function ProviderDemo() {
   const [zone, setZone] = useState<Zone>("All Zones");
   const [type, setType] = useState<(typeof types)[number]["value"]>("all");
   const [status, setStatus] = useState<(typeof availability)[number]["value"]>("all");
@@ -50,7 +119,7 @@ export function ProviderManagement({ secured }: { secured: boolean }) {
     setAnnouncement(`${provider.name} is now ${next ? "online" : "offline"} in this demo.`);
   }
 
-  return <AdminLayout activePage="providers" secured={secured} zone={zone} onZoneChange={setZone} pending={statistics[zone].pending}>
+  return <AdminLayout activePage="providers" secured={false} zone={zone} onZoneChange={setZone} pending={statistics[zone].pending}>
     <div className="page-heading provider-heading">
       <div>
         <h1>Provider Availability &amp; Directory</h1>

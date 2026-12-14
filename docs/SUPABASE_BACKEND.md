@@ -1,5 +1,12 @@
 # Lokal Market development backend
 
+## Approved replacement project — pending connection verification
+
+Active approved Lokal Market development/testing reference: `xohrzvjhtqdxfqvdzomx` (`https://xohrzvjhtqdxfqvdzomx.supabase.co`). This replaces `sevctykxyfeojtmcqska` for future work. It does not imply transfer of the previous project's migration history, Auth identities, Storage objects, audit events or other records. Do not modify either previous project or the CSF Security project.
+
+The current execution could not authenticate the isolated or default CLI profile, so this reference, organization, project health, region and database inventory remain unverified. The existing local link and `.env.local` still point to `upzkgzhhumieymhxsaeo`; preserve them until read-only verification of the new target succeeds. Then update only through an explicit target-scoped link and environment edit; never run implicit remote commands. Inspect database backups and Storage separately before proposing migrations. The new target's existing data is unknown and must not be assumed empty.
+
+
 ## Latest testing baseline
 
 [Phase 07 hosted validation](PHASE_07_HOSTED_SECURITY.md) used the existing three migrations exclusively on sevctykxyfeojtmcqska. Preserve 179 audit events and the four suspended, banned synthetic identities linked to immutable history. Empty-project preconditions no longer hold. Storage contains no objects and remains private. Generated links tested confirmation only. Production scanning and email delivery remain pending.
@@ -112,3 +119,9 @@ References
 
 - [Supabase CLI setup](https://supabase.com/docs/guides/local-development/cli/getting-started)
 - [Supabase SSR clients](https://supabase.com/docs/guides/auth/server-side/creating-a-client)
+
+## New testing environment and access status — 14 December 2026
+
+The Git-ignored `.env.testing.local` now contains the approved URL, project reference, and user-supplied publishable key. The `SUPABASE_DATABASE_URL` field is intentionally blank because the Session Pooler URI requires authenticated Dashboard access. `LOKAL_TEST_SUPABASE_SECRET_KEY` is also blank; no privileged key or database password was supplied or stored. `.env.local` and the existing Supabase link remain unchanged.
+
+A read-only `GET /auth/v1/settings` to the approved URL with the publishable key returned HTTP 200. This verifies the URL/key pair can reach the Auth API; it does not verify CLI organization membership or PostgreSQL access. The CLI still reports `AccessTokenRequired` in the isolated profile. In PowerShell at the repository root, use `$env:SUPABASE_HOME = Join-Path $HOME '.supabase-lokal-market'` and `supabase login --profile docs/lokal-market.json`. Obtain the new project's URI in Dashboard → Connect → Session pooler, verify that it names `xohrzvjhtqdxfqvdzomx`, and store it locally in `.env.testing.local` as `SUPABASE_DATABASE_URL`; do not send the URI/password through chat.

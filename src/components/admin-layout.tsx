@@ -5,6 +5,7 @@ import {
   MapPin, Megaphone, PanelLeft, Settings, Shapes, SlidersHorizontal, Star, Store, Tags, UserRound, Wrench,
 } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { signOut } from "../app/admin/auth-actions";
 import { admin, city, zones, type Zone } from "../data/dashboard";
@@ -19,13 +20,26 @@ const modules = [
   { label: "Skills & Attributes", icon: Tags, href: "/admin/skills" },
   { label: "Cities & Pincodes", icon: MapPin, href: "/admin/locations" },
   { label: "Booking Rules", icon: SlidersHorizontal, href: "/admin/booking-configuration" },
-  { label: "Bookings", icon: CalendarDays },
-  { label: "Subscriptions", icon: CreditCard },
-  { label: "Payments", icon: CreditCard },
-  { label: "Promotions", icon: Megaphone },
-  { label: "Reviews", icon: Star },
-  { label: "Support & Complaints", icon: Headset },
-  { label: "Admin Settings", icon: Settings },
+  { label: "Bookings", icon: CalendarDays, href: "/admin/workspace/bookings" },
+  { label: "Booking Intervention", icon: CalendarDays, href: "/admin/workspace/booking-intervention" },
+  { label: "Payments", icon: CreditCard, href: "/admin/workspace/payments" },
+  { label: "Refunds & Chargebacks", icon: CreditCard, href: "/admin/workspace/refunds" },
+  { label: "Commissions", icon: CreditCard, href: "/admin/workspace/commissions" },
+  { label: "Subscriptions", icon: CreditCard, href: "/admin/workspace/subscriptions" },
+  { label: "Payouts", icon: CreditCard, href: "/admin/workspace/payouts" },
+  { label: "Promotions", icon: Megaphone, href: "/admin/workspace/promotions" },
+  { label: "Reviews", icon: Star, href: "/admin/workspace/reviews" },
+  { label: "Support", icon: Headset, href: "/admin/workspace/support" },
+  { label: "Disputes", icon: CircleHelp, href: "/admin/workspace/disputes" },
+  { label: "CMS", icon: Settings, href: "/admin/workspace/cms" },
+  { label: "Notifications", icon: Bell, href: "/admin/workspace/notifications" },
+  { label: "Analytics", icon: LayoutDashboard, href: "/admin/workspace/analytics" },
+  { label: "Reports", icon: LayoutDashboard, href: "/admin/workspace/reports" },
+  { label: "Roles & Permissions", icon: ShieldCheck, href: "/admin/workspace/roles" },
+  { label: "Audit Logs", icon: ShieldCheck, href: "/admin/workspace/audit-logs" },
+  { label: "Risk Alerts", icon: CircleHelp, href: "/admin/workspace/risk-alerts" },
+  { label: "Settings & Integrations", icon: Settings, href: "/admin/workspace/settings" },
+  { label: "Compliance", icon: ShieldCheck, href: "/admin/workspace/compliance" },
 ];
 
 const pages = {
@@ -38,10 +52,12 @@ const pages = {
   skills: { href: "/admin/skills", title: "Skills & Attributes" },
   locations: { href: "/admin/locations", title: "Cities & Pincodes" },
   booking: { href: "/admin/booking-configuration", title: "Booking Rules" },
+  operations: { href: "/admin/workspace", title: "Admin Operations" },
 };
 type AdminPage = keyof typeof pages;
 
 export function AdminSidebar({ collapsed, mobileOpen, activePage, secured }: { collapsed: boolean; mobileOpen: boolean; activePage: AdminPage; secured: boolean }) {
+  const pathname = usePathname();
   const activeHref = pages[activePage].href;
   return <aside id="admin-sidebar" className="sidebar" data-collapsed={collapsed} data-mobile-open={mobileOpen}>
     <div className="brand">
@@ -50,7 +66,7 @@ export function AdminSidebar({ collapsed, mobileOpen, activePage, secured }: { c
     </div>
     <nav aria-label="Admin modules">
       <ul>{modules.map(({ label, icon: Icon, href }) => <li key={label}>
-        {href ? <Link className={href === activeHref ? "nav-item current" : "nav-item future"} href={href} aria-current={href === activeHref ? "page" : undefined} aria-label={label} title={label}>
+        {href ? <Link className={pathname === href || href === activeHref ? "nav-item current" : "nav-item future"} href={href} aria-current={pathname === href || href === activeHref ? "page" : undefined} aria-label={label} title={label}>
           <Icon size={18} aria-hidden="true" /><span className="sidebar-copy">{label}</span>
         </Link> : <span className="nav-item future" title={label + " · Pending"} aria-disabled="true">
           <Icon size={18} aria-hidden="true" /><span className="nav-name">{label}</span><small className="sidebar-copy">Pending</small>
@@ -110,8 +126,9 @@ export function AdminHeader({ expanded, onToggle, zone, onZoneChange, pending, t
   </header>;
 }
 
-export function AdminLayout({ children, zone, onZoneChange, pending, secured, activePage = "dashboard", locationSelector }: {
+export function AdminLayout({ children, zone, onZoneChange, pending, secured, activePage = "dashboard", locationSelector, titleOverride }: {
   locationSelector?: ReactNode;
+  titleOverride?: string;
   children: ReactNode; zone: Zone; onZoneChange: (zone: Zone) => void; pending: number; secured: boolean; activePage?: AdminPage;
 }) {
   const [compact, setCompact] = useState(false);
@@ -151,7 +168,7 @@ export function AdminLayout({ children, zone, onZoneChange, pending, secured, ac
       <AdminSidebar activePage={activePage} secured={secured} collapsed={false} mobileOpen={mobileOpen} />
     </dialog>}
     <div className="admin-body">
-      <div ref={toggle}><AdminHeader locationSelector={locationSelector} title={pages[activePage].title} secured={secured} expanded={compact ? mobileOpen : !collapsed} onToggle={toggleNavigation} zone={zone} onZoneChange={onZoneChange} pending={pending} /></div>
+      <div ref={toggle}><AdminHeader locationSelector={locationSelector} title={titleOverride??pages[activePage].title} secured={secured} expanded={compact ? mobileOpen : !collapsed} onToggle={toggleNavigation} zone={zone} onZoneChange={onZoneChange} pending={pending} /></div>
       <main className="dashboard-content" id="main-content">{children}</main>
       <footer className="preview-footer"><CircleHelp size={15} aria-hidden="true" /> Local development preview · Demo data resets on refresh</footer>
     </div>

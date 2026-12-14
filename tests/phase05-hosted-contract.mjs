@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 
 export async function verifyOwnership(fixture) {
-  const ref="sevctykxyfeojtmcqska";
+  const ref="xohrzvjhtqdxfqvdzomx";
   assert.equal(fixture.approvedRef,ref);
   const {anonymous,owner,outsider,staff,aal1,unassigned,reviewer}=fixture.clients;
   const clients=[anonymous,owner,outsider,staff,aal1,unassigned,reviewer];

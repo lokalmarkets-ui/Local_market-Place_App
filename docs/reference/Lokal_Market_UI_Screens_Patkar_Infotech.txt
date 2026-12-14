@@ -1,0 +1,638 @@
+UI SCREENS · V4 FINAL
+
+Lokal Market
+
+Hyperlocal Services & Work Marketplace -- Customer App, Provider
+App, Website & Admin Panel
+
+7         111                  74                      37
+
+Sections  Screens              Mobile                  Desktop
+
+Mobile 390px · Desktop 1440px
+
+Prepared by Patkar Infotech -- Solutions That Empower
+
+December 2026 · Confidential
+            PATKAR INFOTECH                                      4   CUS-27 -- Payment Failed                                        Contents
+
+                 Lokal Market · UI Screens                       5   CUS-28 -- Payment Pending                                                    17
+                                                                                                                                                  18
+  01 Brand & Onboarding                                          6   CUS-29 -- Receipt / Invoice                                                  18
+         SPLASH -- Splash & Onboarding                                                                                                            18
+         BRAND -- Brand Guidelines                                                      CUS-30 -- Rate Provider                                   19
+                                                                 7 CUS-31 -- Review Submitted                                                     19
+  02 Authentication                                              8                                                                                19
+         AUTH-02C -- Customer Welcome                                                                                                             20
+         AUTH-02P -- Provider Welcome                                                   CUS-32 -- Cancel Booking                                  20
+         AUTH-03 -- Mobile Number Login                          8                                                                                20
+         AUTH-04 -- OTP Verification                                                                                                              21
+         AUTH-05C -- Profile & Location Setup                                           CUS-33 -- Cancellation Confirmed                          21
+                                                                 8                                                                                21
+  03 Customer App                                                                                                                                 22
+         CUS-01 -- Customer Home                                                        CUS-34 -- Reschedule Booking                              22
+         CUS-02 -- Categories & Subcategories                    9 CUS-35 -- Reschedule Confirmed                                                 22
+         CUS-03 -- Service Details                               9 CUS-36 -- Refund Request                                                       23
+         CUS-05 -- Find Nearby Providers                                                                                                          23
+         CUS-06 -- Provider Profile                              10  CUS-37 -- Refund Status                                                      23
+         CUS-09A -- Service Requirement Form
+         CUS-10 -- Select Service Address                        11  CUS-38 -- Customer Profile & Settings                                       24
+         CUS-11 -- Add / Edit Address                                                                                                             25
+         CUS-12 -- Finding Providers                             11  CUS-39 -- Notifications & Payment History                                    25
+         CUS-13 -- No Provider / Alternatives                                                                                                     25
+         CUS-14 -- Booking Confirmation                          11  CUS-40 -- Help & Support                                                     26
+         CUS-15 -- My Bookings                                                                                                                    26
+         CUS-16 -- Booking Timeline                              12  CUS-41 -- Global Search Results                                              26
+         CUS-17 -- Start Verification                                                                                                             27
+         CUS-18 -- Service In Progress                           12  CUS-42 -- Business Profile                                                   27
+         CUS-22 -- Completion Confirmation                                                                                                        27
+         CUS-23 -- Final Bill                                    12  CUS-54 -- Inbox & Conversations
+         CUS-24 -- Payment Method                                                                                                        Page 2 of 74
+         CUS-25 -- Payment Processing                            13  CUS-55 -- Conversation Detail
+         CUS-26 -- Payment Success
+                                                                 13  CUS-FAV -- Favorites
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential
+                                                                 13
+                                                                                  04 Provider App
+
+                                                                 14 WRK-01 -- Provider Dashboard
+                                                                 14
+
+                                                                                          WRK-02 -- Incoming Request
+                                                                 14
+
+                                                                                          WRK-03 -- Freelance Provider Registration
+                                                                 15
+
+                                                                                          WRK-04 -- Professional Details
+                                                                 15
+
+                                                                                          WRK-05 -- Document Verification
+                                                                 15 WRK-06 -- Bank / UPI Payout Setup
+                                                                 16 WRK-07 -- Verification Status
+                                                                 16 WRK-08 -- Choose Provider Type
+                                                                 16 WRK-09 -- My Services
+                                                                 17
+
+                                                                 17
+            PATKAR INFOTECH                                                                                      Contents (continued)
+
+                 Lokal Market · UI Screens                       28  ADM-02 -- Customer Management               46
+
+         WRK-10 -- Create / Edit Service                         28  ADM-03 -- Provider / Worker Management      47
+         WRK-11 -- Pricing Model
+         WRK-12 -- Service Area                                  28  ADM-04 -- Business Management               48
+         WRK-13 -- Working Schedule
+         WRK-14 -- Availability & Visibility                     29  ADM-05 -- Verification Queue                49
+         WRK-19 -- Provider Booking List
+         WRK-20 -- Booking Detail & Timeline                     29  ADM-06 -- Private Document Review           50
+         WRK-21 -- Reschedule / Clarification
+         WRK-22 -- Work Progress & Completion Proof              29  ADM-07 -- Service Categories Management     51
+         WRK-27 -- Work History
+         WRK-28 -- Earnings Dashboard                            30  ADM-08 -- Skills / Service Attributes       52
+         WRK-29 -- Transactions & Statements
+         WRK-30 -- Secure Masked Payout Method                   30  ADM-09 -- Cities / Localities / Pincodes    53
+         WRK-31 -- Payout History
+         WRK-32 -- Reviews & Feedback                            30  ADM-10 -- Service / Booking Configuration   54
+         WRK-33 -- Messages
+         WRK-34 -- Support & Disputes                            31  ADM-11 -- Booking Operations List           55
+         WRK-35 -- Profile, Verification & Documents
+         WRK-36 -- Notifications & Preferences                   31  ADM-12 -- Booking Detail / Intervention     56
+
+  05 Professional Business                                       31  ADM-15 -- Payment Transactions              57
+         BIZ-02 -- Professional Business Registration
+         BIZ-20 -- Professional Business Subscription Plans      32  ADM-16 -- Refunds / Chargebacks             58
+
+  06 Public Website                                              32  ADM-17 -- Commissions / Platform Fees       59
+         WEB-07 -- How It Works
+         WEB-08 -- About Contact                                 32  ADM-18 -- Subscriptions & Entitlements      60
+         WEB-09 -- Help FAQs
+         WEB-10 -- Legal Policy Templates                        33  ADM-19 -- Payouts / Settlements             61
+         WEB-11 -- App Download Store Links
+                                                                 33  ADM-20 -- Promotions / Featured Placements  62
+  07 Admin Panel
+         ADM-01 -- Overview Dashboard                            33  ADM-21 -- Reviews / Listing Moderation      63
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential  34  ADM-22 -- Support Queue                     64
+
+                                                                     ADM-23 -- Disputes                          65
+
+                                                                 35  ADM-24 -- CMS                               66
+
+                                                                 36 ADM-25 -- Notification Templates / Delivery 67
+
+                                                                 37 ADM-26 -- Analytics 68
+
+                                                                 38 ADM-27 -- Reports / Export Logs 69
+                                                                 39 ADM-28 -- Roles / Permissions 70
+
+                                                                 40 ADM-29 -- Audit Log 71
+
+                                                                 41 ADM-30 -- Risk / Operational Alerts 72
+
+                                                                 42 ADM-31 -- Platform Settings / Integrations 73
+
+                                                                 43  ADM-32 -- Compliance Register               74
+
+                                                                 44
+                                                                 45
+
+                                                                                                                 Page 3 of 74
+           01                                                    Page 4 of 74
+
+    Brand & Onboarding
+
+            2 screens · Mobile & Desktop
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential
+PATKAR INFOTECH                                                                              BRAND & ONBOARDING SPLASH Mobile · 390px
+
+Lokal Market · UI Screens
+
+                                                                 SPLASH Splash & Onboarding
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential                              Page 5 of 74
+PATKAR INFOTECH                                                  BRAND & ONBOARDING BRAND Brand Guidelines Desktop · 1440px
+
+Lokal Market · UI Screens
+
+                                                                 BRAND Brand Guidelines
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential                          Page 6 of 74
+           02                                                    Page 7 of 74
+
+    Authentication
+
+            5 screens · Mobile
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential
+PATKAR INFOTECH                                                  AUTHENTICATION AUTH-02C · AUTH-02P · AUTH-03 Mobile · 390px
+
+Lokal Market · UI Screens
+
+                              AUTH-02C Customer Welcome          AUTH-02P Provider Welcome  AUTH-03 Mobile Number Login
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential                                                          Page 8 of 74
+PATKAR INFOTECH                                                                            AUTHENTICATION AUTH-04 · AUTH-05C Mobile · 390px
+
+Lokal Market · UI Screens
+
+                                                                 AUTH-04 OTP Verification  AUTH-05C Profile & Location Setup
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential                                                               Page 9 of 74
+           03                                                    Page 10 of 74
+
+    Customer App
+
+            39 screens · Mobile
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential
+PATKAR INFOTECH                                                                                     CUSTOMER APP CUS-01 · CUS-02 · CUS-03 Mobile · 390px
+
+Lokal Market · UI Screens
+
+                                  CUS-01 Customer Home           CUS-02 Categories & Subcategories  CUS-03 Service Details
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential                                                             Page 11 of 74
+PATKAR INFOTECH                                                                           CUSTOMER APP CUS-05 · CUS-06 · CUS-09A Mobile · 390px
+
+Lokal Market · UI Screens
+
+                              CUS-05 Find Nearby Providers       CUS-06 Provider Profile  CUS-09A Service Requirement Form
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential                                                             Page 12 of 74
+PATKAR INFOTECH                                                                             CUSTOMER APP CUS-10 · CUS-11 · CUS-12 Mobile · 390px
+
+Lokal Market · UI Screens
+
+                              CUS-10 Select Service Address      CUS-11 Add / Edit Address  CUS-12 Finding Providers
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential                                                       Page 13 of 74
+PATKAR INFOTECH                                                                               CUSTOMER APP CUS-13 · CUS-14 · CUS-15 Mobile · 390px
+
+Lokal Market · UI Screens
+
+                            CUS-13 No Provider / Alternatives    CUS-14 Booking Confirmation  CUS-15 My Bookings
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential                                                   Page 14 of 74
+PATKAR INFOTECH                                                                             CUSTOMER APP CUS-16 · CUS-17 · CUS-18 Mobile · 390px
+
+Lokal Market · UI Screens
+
+                                 CUS-16 Booking Timeline         CUS-17 Start Verification  CUS-18 Service In Progress
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential                                                         Page 15 of 74
+PATKAR INFOTECH                                                                     CUSTOMER APP CUS-22 · CUS-23 · CUS-24 Mobile · 390px
+
+Lokal Market · UI Screens
+
+                            CUS-22 Completion Confirmation       CUS-23 Final Bill  CUS-24 Payment Method
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential                                            Page 16 of 74
+PATKAR INFOTECH                                                                          CUSTOMER APP CUS-25 · CUS-26 · CUS-27 Mobile · 390px
+
+Lokal Market · UI Screens
+
+                                CUS-25 Payment Processing        CUS-26 Payment Success  CUS-27 Payment Failed
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential                                                 Page 17 of 74
+PATKAR INFOTECH                                                                            CUSTOMER APP CUS-28 · CUS-29 · CUS-30 Mobile · 390px
+
+Lokal Market · UI Screens
+
+                                 CUS-28 Payment Pending          CUS-29 Receipt / Invoice  CUS-30 Rate Provider
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential                                                  Page 18 of 74
+PATKAR INFOTECH                                                                         CUSTOMER APP CUS-31 · CUS-32 · CUS-33 Mobile · 390px
+
+Lokal Market · UI Screens
+
+                                 CUS-31 Review Submitted         CUS-32 Cancel Booking  CUS-33 Cancellation Confirmed
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential                                                        Page 19 of 74
+PATKAR INFOTECH                                                                               CUSTOMER APP CUS-34 · CUS-35 · CUS-36 Mobile · 390px
+
+Lokal Market · UI Screens
+
+                                CUS-34 Reschedule Booking        CUS-35 Reschedule Confirmed  CUS-36 Refund Request
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential                                                      Page 20 of 74
+PATKAR INFOTECH                                                                                      CUSTOMER APP CUS-37 · CUS-38 · CUS-39 Mobile · 390px
+
+Lokal Market · UI Screens
+
+                                    CUS-37 Refund Status         CUS-38 Customer Profile & Settings  CUS-39 Notifications & Payment History
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential                                                                              Page 21 of 74
+PATKAR INFOTECH                                                                                CUSTOMER APP CUS-40 · CUS-41 · CUS-42 Mobile · 390px
+
+Lokal Market · UI Screens
+
+                                  CUS-40 Help & Support          CUS-41 Global Search Results  CUS-42 Business Profile
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential                                                         Page 22 of 74
+PATKAR INFOTECH                                                                              CUSTOMER APP CUS-54 · CUS-55 · CUS-FAV Mobile · 390px
+
+Lokal Market · UI Screens
+
+                              CUS-54 Inbox & Conversations       CUS-55 Conversation Detail  CUS-FAV Favorites
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential                                                 Page 23 of 74
+           04                                                    Page 24 of 74
+
+    Provider App
+
+            28 screens · Mobile
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential
+PATKAR INFOTECH                                                                           PROVIDER APP WRK-01 · WRK-02 · WRK-03 Mobile · 390px
+
+Lokal Market · UI Screens
+
+                               WRK-01 Provider Dashboard         WRK-02 Incoming Request  WRK-03 Freelance Provider Registration
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential                                                                   Page 25 of 74
+PATKAR INFOTECH                                                                                PROVIDER APP WRK-04 · WRK-05 · WRK-06 Mobile · 390px
+
+Lokal Market · UI Screens
+
+                               WRK-04 Professional Details       WRK-05 Document Verification  WRK-06 Bank / UPI Payout Setup
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential                                                                Page 26 of 74
+PATKAR INFOTECH                                                                               PROVIDER APP WRK-07 · WRK-08 · WRK-09 Mobile · 390px
+
+Lokal Market · UI Screens
+
+                                 WRK-07 Verification Status      WRK-08 Choose Provider Type  WRK-09 My Services
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential                                                   Page 27 of 74
+PATKAR INFOTECH                                                                        PROVIDER APP WRK-10 · WRK-11 · WRK-12 Mobile · 390px
+
+Lokal Market · UI Screens
+
+                               WRK-10 Create / Edit Service      WRK-11 Pricing Model  WRK-12 Service Area
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential                                             Page 28 of 74
+PATKAR INFOTECH                                                                                    PROVIDER APP WRK-13 · WRK-14 · WRK-19 Mobile · 390px
+
+Lokal Market · UI Screens
+
+                                WRK-13 Working Schedule          WRK-14 Availability & Visibility  WRK-19 Provider Booking List
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential                                                                  Page 29 of 74
+PATKAR INFOTECH                                                                                     PROVIDER APP WRK-20 · WRK-21 · WRK-22 Mobile · 390px
+
+Lokal Market · UI Screens
+
+                           WRK-20 Booking Detail & Timeline      WRK-21 Reschedule / Clarification  WRK-22 Work Progress & Completion Proof
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential                                                                                                                    Page 30 of 74
+PATKAR INFOTECH                                                                             PROVIDER APP WRK-27 · WRK-28 · WRK-29 Mobile · 390px
+
+Lokal Market · UI Screens
+
+                                    WRK-27 Work History          WRK-28 Earnings Dashboard  WRK-29 Transactions & Statements
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential                                                               Page 31 of 74
+PATKAR INFOTECH                                                                         PROVIDER APP WRK-30 · WRK-31 · WRK-32 Mobile · 390px
+
+Lokal Market · UI Screens
+
+                        WRK-30 Secure Masked Payout Method       WRK-31 Payout History  WRK-32 Reviews & Feedback
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential                                                    Page 32 of 74
+PATKAR INFOTECH                                                                             PROVIDER APP WRK-33 · WRK-34 · WRK-35 Mobile · 390px
+
+Lokal Market · UI Screens
+
+                                      WRK-33 Messages            WRK-34 Support & Disputes  WRK-35 Profile, Verification & Documents
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential                                                                                                          Page 33 of 74
+PATKAR INFOTECH                                                                                      PROVIDER APP WRK-36 Mobile · 390px
+
+Lokal Market · UI Screens
+
+                                                                 WRK-36 Notifications & Preferences
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential                                      Page 34 of 74
+           05                                                    Page 35 of 74
+
+    Professional Business
+
+            2 screens · Mobile & Desktop
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential
+PATKAR INFOTECH                                                                                             PROFESSIONAL BUSINESS BIZ-02 Mobile · 390px
+
+Lokal Market · UI Screens
+
+                                                                 BIZ-02 Professional Business Registration
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential                                             Page 36 of 74
+PATKAR INFOTECH                                                  PROFESSIONAL BUSINESS BIZ-20 Professional Business Subscription Plans Desktop · 1440px
+
+Lokal Market · UI Screens
+
+                                                                 BIZ-20 Professional Business Subscription Plans
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential                                                   Page 37 of 74
+           06                                                    Page 38 of 74
+
+    Public Website
+
+            5 screens · Desktop
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential
+PATKAR INFOTECH                                                                       PUBLIC WEBSITE WEB-07 How It Works Desktop · 1440px
+
+Lokal Market · UI Screens
+
+                                                                 WEB-07 How It Works
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential                       Page 39 of 74
+PATKAR INFOTECH                                                                        PUBLIC WEBSITE WEB-08 About Contact Desktop · 1440px
+
+Lokal Market · UI Screens
+
+                                                                 WEB-08 About Contact
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential                        Page 40 of 74
+PATKAR INFOTECH                                                                    PUBLIC WEBSITE WEB-09 Help FAQs Desktop · 1440px
+
+Lokal Market · UI Screens
+
+                                                                 WEB-09 Help FAQs
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential                    Page 41 of 74
+PATKAR INFOTECH                                                  PUBLIC WEBSITE WEB-10 Legal Policy Templates Desktop · 1440px
+
+Lokal Market · UI Screens
+
+                                                                 WEB-10 Legal Policy Templates
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential                                 Page 42 of 74
+PATKAR INFOTECH                                                  PUBLIC WEBSITE WEB-11 App Download Store Links Desktop · 1440px
+
+Lokal Market · UI Screens
+
+                                                                 WEB-11 App Download Store Links
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential                                   Page 43 of 74
+           07                                                    Page 44 of 74
+
+    Admin Panel
+
+            30 screens · Desktop
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential
+PATKAR INFOTECH                                                                             ADMIN PANEL ADM-01 Overview Dashboard Desktop · 1440px
+
+Lokal Market · UI Screens
+
+                                                                 ADM-01 Overview Dashboard
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential                             Page 45 of 74
+PATKAR INFOTECH                                                  ADMIN PANEL ADM-02 Customer Management Desktop · 1440px
+
+Lokal Market · UI Screens
+
+                                                                 ADM-02 Customer Management
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential                              Page 46 of 74
+PATKAR INFOTECH                                                  ADMIN PANEL ADM-03 Provider / Worker Management Desktop · 1440px
+
+Lokal Market · UI Screens
+
+                                                                 ADM-03 Provider / Worker Management
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential                                       Page 47 of 74
+PATKAR INFOTECH                                                  ADMIN PANEL ADM-04 Business Management Desktop · 1440px
+
+Lokal Market · UI Screens
+
+                                                                 ADM-04 Business Management
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential                              Page 48 of 74
+PATKAR INFOTECH                                                                             ADMIN PANEL ADM-05 Verification Queue Desktop · 1440px
+
+Lokal Market · UI Screens
+
+                                                                 ADM-05 Verification Queue
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential                             Page 49 of 74
+PATKAR INFOTECH                                                  ADMIN PANEL ADM-06 Private Document Review Desktop · 1440px
+
+Lokal Market · UI Screens
+
+                                                                 ADM-06 Private Document Review
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential                                  Page 50 of 74
+PATKAR INFOTECH                                                  ADMIN PANEL ADM-07 Service Categories Management Desktop · 1440px
+
+Lokal Market · UI Screens
+
+                                                                 ADM-07 Service Categories Management
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential                                        Page 51 of 74
+PATKAR INFOTECH                                                  ADMIN PANEL ADM-08 Skills / Service Attributes Desktop · 1440px
+
+Lokal Market · UI Screens
+
+                                                                 ADM-08 Skills / Service Attributes
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential                                      Page 52 of 74
+PATKAR INFOTECH                                                  ADMIN PANEL ADM-09 Cities / Localities / Pincodes Desktop · 1440px
+
+Lokal Market · UI Screens
+
+                                                                 ADM-09 Cities / Localities / Pincodes
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential                                         Page 53 of 74
+PATKAR INFOTECH                                                  ADMIN PANEL ADM-10 Service / Booking Configuration Desktop · 1440px
+
+Lokal Market · UI Screens
+
+                                                                 ADM-10 Service / Booking Configuration
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential                                          Page 54 of 74
+PATKAR INFOTECH                                                  ADMIN PANEL ADM-11 Booking Operations List Desktop · 1440px
+
+Lokal Market · UI Screens
+
+                                                                 ADM-11 Booking Operations List
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential                                  Page 55 of 74
+PATKAR INFOTECH                                                  ADMIN PANEL ADM-12 Booking Detail / Intervention Desktop · 1440px
+
+Lokal Market · UI Screens
+
+                                                                 ADM-12 Booking Detail / Intervention
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential                                        Page 56 of 74
+PATKAR INFOTECH                                                  ADMIN PANEL ADM-15 Payment Transactions Desktop · 1440px
+
+Lokal Market · UI Screens
+
+                                                                 ADM-15 Payment Transactions
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential                               Page 57 of 74
+PATKAR INFOTECH                                                  ADMIN PANEL ADM-16 Refunds / Chargebacks Desktop · 1440px
+
+Lokal Market · UI Screens
+
+                                                                 ADM-16 Refunds / Chargebacks
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential                                Page 58 of 74
+PATKAR INFOTECH                                                  ADMIN PANEL ADM-17 Commissions / Platform Fees Desktop · 1440px
+
+Lokal Market · UI Screens
+
+                                                                 ADM-17 Commissions / Platform Fees
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential                                      Page 59 of 74
+PATKAR INFOTECH                                                  ADMIN PANEL ADM-18 Subscriptions & Entitlements Desktop · 1440px
+
+Lokal Market · UI Screens
+
+                                                                 ADM-18 Subscriptions & Entitlements
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential                                       Page 60 of 74
+PATKAR INFOTECH                                                  ADMIN PANEL ADM-19 Payouts / Settlements Desktop · 1440px
+
+Lokal Market · UI Screens
+
+                                                                 ADM-19 Payouts / Settlements
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential                                Page 61 of 74
+PATKAR INFOTECH                                                  ADMIN PANEL ADM-20 Promotions / Featured Placements Desktop · 1440px
+
+Lokal Market · UI Screens
+
+                                                                 ADM-20 Promotions / Featured Placements
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential                                           Page 62 of 74
+PATKAR INFOTECH                                                  ADMIN PANEL ADM-21 Reviews / Listing Moderation Desktop · 1440px
+
+Lokal Market · UI Screens
+
+                                                                 ADM-21 Reviews / Listing Moderation
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential                                       Page 63 of 74
+PATKAR INFOTECH                                                                        ADMIN PANEL ADM-22 Support Queue Desktop · 1440px
+
+Lokal Market · UI Screens
+
+                                                                 ADM-22 Support Queue
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential                        Page 64 of 74
+PATKAR INFOTECH                                                                   ADMIN PANEL ADM-23 Disputes Desktop · 1440px
+
+Lokal Market · UI Screens
+
+                                                                 ADM-23 Disputes
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential                   Page 65 of 74
+PATKAR INFOTECH                                                              ADMIN PANEL ADM-24 CMS Desktop · 1440px
+
+Lokal Market · UI Screens
+
+                                                                 ADM-24 CMS
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential              Page 66 of 74
+PATKAR INFOTECH                                                  ADMIN PANEL ADM-25 Notification Templates / Delivery Desktop · 1440px
+
+Lokal Market · UI Screens
+
+                                                                 ADM-25 Notification Templates / Delivery
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential                                            Page 67 of 74
+PATKAR INFOTECH                                                                    ADMIN PANEL ADM-26 Analytics Desktop · 1440px
+
+Lokal Market · UI Screens
+
+                                                                 ADM-26 Analytics
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential                    Page 68 of 74
+PATKAR INFOTECH                                                  ADMIN PANEL ADM-27 Reports / Export Logs Desktop · 1440px
+
+Lokal Market · UI Screens
+
+                                                                 ADM-27 Reports / Export Logs
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential                                Page 69 of 74
+PATKAR INFOTECH                                                                              ADMIN PANEL ADM-28 Roles / Permissions Desktop · 1440px
+
+Lokal Market · UI Screens
+
+                                                                 ADM-28 Roles / Permissions
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential                              Page 70 of 74
+PATKAR INFOTECH                                                                    ADMIN PANEL ADM-29 Audit Log Desktop · 1440px
+
+Lokal Market · UI Screens
+
+                                                                 ADM-29 Audit Log
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential                    Page 71 of 74
+PATKAR INFOTECH                                                  ADMIN PANEL ADM-30 Risk / Operational Alerts Desktop · 1440px
+
+Lokal Market · UI Screens
+
+                                                                 ADM-30 Risk / Operational Alerts
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential                                    Page 72 of 74
+PATKAR INFOTECH                                                  ADMIN PANEL ADM-31 Platform Settings / Integrations Desktop · 1440px
+
+Lokal Market · UI Screens
+
+                                                                 ADM-31 Platform Settings / Integrations
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential                                           Page 73 of 74
+PATKAR INFOTECH                                                                              ADMIN PANEL ADM-32 Compliance Register Desktop · 1440px
+
+Lokal Market · UI Screens
+
+                                                                 ADM-32 Compliance Register
+
+© 2026 Patkar Infotech · Lokal Market UI Screens · Confidential                              Page 74 of 74
+

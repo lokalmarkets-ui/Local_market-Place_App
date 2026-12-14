@@ -15,7 +15,7 @@ export async function proxy(request: NextRequest) {
     response.headers.set("X-Robots-Tag", "noindex, nofollow");
     return response;
   }
-  if (process.env.LOKAL_ADMIN_AUTH_ENABLED !== "true") return NextResponse.next();
+  if (process.env.VERCEL !== "1" && process.env.LOKAL_ADMIN_AUTH_ENABLED !== "true") return NextResponse.next();
 
   const { url, key } = getSupabaseConfig();
   let response = NextResponse.next({ request });
