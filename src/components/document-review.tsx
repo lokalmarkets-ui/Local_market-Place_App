@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import { ready, type DocumentStatus, type Verification } from "../data/verification";
 import { AdminLayout } from "./admin-layout";
+import { AdminUnavailable } from "./admin-unavailable";
 import { EmptyState } from "./dashboard-ui";
 import { useVerification } from "./verification-session";
 
@@ -35,6 +36,12 @@ function Preview({title, id}: {title:string; id:string}) {
 }
 
 export function DocumentReview({requestId, secured}: {requestId:string; secured:boolean}) {
+  if (secured) return <AdminUnavailable activePage="verification" title="Private Document Review"
+    detail="Private document access and persisted review decisions are disabled until the signed Storage access and audit workflow is configured." />;
+  return <DocumentReviewPreview requestId={requestId} />;
+}
+
+function DocumentReviewPreview({requestId}: {requestId:string}) {
   const {rows, setRows, zone, setZone, setStatus, setGroup, setPage} = useVerification();
   const row = rows.find(r => r.requestId === requestId)!;
   const [action, setAction] = useState<Action | null>(null);
@@ -96,7 +103,7 @@ export function DocumentReview({requestId, secured}: {requestId:string; secured:
     modal.current?.close();
   }
 
-  return <AdminLayout activePage="verification" secured={secured} zone={zone} onZoneChange={setZone} pending={pending}>
+  return <AdminLayout activePage="verification" secured={false} zone={zone} onZoneChange={setZone} pending={pending}>
     <section className="dr">
       <header>
         <div>

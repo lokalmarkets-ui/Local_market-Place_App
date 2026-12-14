@@ -10,6 +10,6 @@ export const dynamic = "force-dynamic";
 export default async function DocumentsPage({ params }: { params: Promise<{requestId: string}> }) {
   const secured = await requireSuperAdmin();
   const {requestId} = await params;
-  if (!requests.some(row => row.requestId === requestId)) notFound();
+  if (!secured && !requests.some(row => row.requestId === requestId)) notFound();
   return <DocumentReview key={requestId} requestId={requestId} secured={secured}/>;
 }

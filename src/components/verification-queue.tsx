@@ -7,6 +7,7 @@ import { city } from "../data/dashboard";
 import { business, freelance, overdue, ready, statuses, type Verification } from "../data/verification";
 import { useVerification } from "./verification-session";
 import { AdminLayout } from "./admin-layout";
+import { AdminUnavailable } from "./admin-unavailable";
 import { DataTable, EmptyState } from "./dashboard-ui";
 
 const transitions = {
@@ -74,6 +75,12 @@ function Inspection({ row, save, close }: {
 }
 
 export function VerificationQueue({ secured }: { secured: boolean }) {
+  if (secured) return <AdminUnavailable activePage="verification" title="Verification Queue"
+    detail="Production KYC review is disabled until the private Storage signer, persisted review workflow, and audit integration are ready." />;
+  return <VerificationQueuePreview />;
+}
+
+function VerificationQueuePreview() {
   const {rows, setRows, zone, setZone, status, setStatus, group, setGroup, query, setQuery,
     date, setDate, sort, setSort, page, setPage} = useVerification();
   const [selected, select] = useState<Verification | null>(null);
@@ -93,7 +100,7 @@ export function VerificationQueue({ secured }: { secured: boolean }) {
   const visible = filtered.slice((current-1)*pageSize, current*pageSize);
   function resetPage() { setPage(1); notify(""); }
 
-  return <AdminLayout activePage="verification" secured={secured} zone={zone}
+  return <AdminLayout activePage="verification" secured={false} zone={zone}
     onZoneChange={z => { setZone(z); resetPage(); }} pending={counts("Pending")}>
     <section className="vq">
       <header className="vq-line">

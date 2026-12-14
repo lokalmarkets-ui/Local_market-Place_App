@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
 import { compatible, liveZones, newService, rulesError, rupees, serviceError, type Service } from "../data/booking";
 import { statistics } from "../data/dashboard";
 import { AdminLayout } from "./admin-layout";
+import { AdminUnavailable } from "./admin-unavailable";
 import { useCatalog } from "./catalog-session";
 import { EmptyState } from "./dashboard-ui";
 
@@ -12,6 +13,12 @@ const toggle=(ids:string[],id:string)=>ids.includes(id)?ids.filter(v=>v!==id):[.
 type Mode="publish"|"discard"|"edit"|"save"|"toggle";
 
 export function BookingConfiguration({secured}:{secured:boolean}) {
+  if (secured) return <AdminUnavailable activePage="booking" title="Service & Booking Configuration"
+    detail="The service and booking schema candidate is not deployed, so live configuration and rule publishing are unavailable." />;
+  return <BookingConfigurationPreview />;
+}
+
+function BookingConfigurationPreview() {
   const {rows,items,places,services,setServices,rules,setRules}=useCatalog();
   const [draft,change]=useState(rules);
   const [service,setService]=useState<Service|null>(null);
@@ -79,7 +86,7 @@ export function BookingConfiguration({secured}:{secured:boolean}) {
   const dirty=JSON.stringify(draft)!==JSON.stringify(rules);
   const skills=service?items.filter(d=>d.kind==="Skill" && (compatible(service,d)||service.skills.includes(d.id))):[];
   const attributes=service?items.filter(d=>d.kind==="Attribute" && compatible(service,d)):[];
-  return <AdminLayout secured={secured} activePage="booking" zone="All Zones" onZoneChange={()=>select("")}
+  return <AdminLayout secured={false} activePage="booking" zone="All Zones" onZoneChange={()=>select("")}
     pending={pending} locationSelector={selector}>
     <section className="bk">
       <header className="bk-row"><div><h1>Service &amp; Booking Configuration</h1>

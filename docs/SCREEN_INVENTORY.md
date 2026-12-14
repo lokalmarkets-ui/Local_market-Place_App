@@ -16,8 +16,8 @@ Source: [approved UI reference](reference/Lokal_Market_UI_Screens_Patkar_Infotec
 | ADM-02 | Customer Management | 46 | Auth-gated live identity/status read and audited status mutation; booking/contact/location data unavailable in current schema |
 | ADM-03 | Provider / Worker Management | 47 | Auth-gated live directory and visibility mutation prepared; candidate migration pending |
 | ADM-04 | Business Management | 48 | Auth-gated live business directory and operating-state mutation prepared; candidate migration pending |
-| ADM-05 | Verification Queue | 49 | Demo implemented · [Desktop](screenshots/adm-05-1440.png) · [Mobile](screenshots/adm-05-390.png) |
-| ADM-06 | Private Document Review | 50 | Synthetic demo · [Desktop](screenshots/adm-06-1440.png) · [Mobile](screenshots/adm-06-390.png) |
+| ADM-05 | Verification Queue | 49 | Preview when auth is disabled; secure route fails closed until persisted KYC review and audit integration are ready · [Desktop](screenshots/adm-05-1440.png) · [Mobile](screenshots/adm-05-390.png) |
+| ADM-06 | Private Document Review | 50 | Synthetic preview when auth is disabled; secure route exposes no synthetic identifiers or documents and fails closed pending signed Storage access · [Desktop](screenshots/adm-06-1440.png) · [Mobile](screenshots/adm-06-390.png) |
 | ADM-07 | Service Categories Management | 51 | Auth-gated catalog read and category RPC mutation; hosted integration not verified |
 | ADM-08 | Skills / Service Attributes | 52 | Auth-gated skill and attribute paths; hosted integration not verified |
 | ADM-09 | Cities / Localities / Pincodes | 53 | Auth-gated geography reads and transactional CRUD prepared; hosting pending |
@@ -43,4 +43,4 @@ Source: [approved UI reference](reference/Lokal_Market_UI_Screens_Patkar_Infotec
 | ADM-31 | Platform Settings / Integrations | 73 | Preview route · illustrative state · configuration integration pending |
 | ADM-32 | Compliance Register | 74 | Preview route · session simulation · durable evidence workflow pending |
 
-ADM-11 through ADM-32 share the protected `/admin/workspace/[slug]` preview. Search, status tabs, column sorting, pagination, CSV download, selection, required-field validation, and session-only preview actions are implemented. Financial actions, notifications, production settings, and database persistence are not connected. Compare each route with its PDF page and refine any differences before calling the screens production complete.
+ADM-11 through ADM-32 share the `/admin/workspace/[slug]` preview when Super Admin authentication is disabled. Authenticated routes show a live-data-unavailable state and do not load illustrative rows. Search, status tabs, column sorting, pagination, CSV download, selection, required-field validation, and session-only preview actions remain preview-only. Financial actions, notifications, production settings, and database persistence are not connected. Compare each route with its PDF page and refine any differences before calling the screens production complete.

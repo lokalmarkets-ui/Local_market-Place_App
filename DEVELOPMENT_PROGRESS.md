@@ -1,5 +1,13 @@
 # Development progress
 
+### Authenticated preview-data guard follow-up (14 December 2026)
+
+- Changed ADM-05/06, ADM-10 and ADM-11/12/15–32 so authenticated routes show an explicit unavailable state instead of loading demo rows, synthetic KYC documents, or session-only mutations. Anonymous/local preview behavior remains available when authentication is disabled.
+- The secure document route no longer checks an incoming request ID against the synthetic fixture list. Private-file signing and production KYC decisions remain disabled pending the private Storage signer, persistent workflow, and audit integration.
+- Verification performed after these changes: `npm run typecheck` passed; targeted ESLint on the changed components and route passed; `npm run build` passed. Targeted production-browser regressions for ADM-05, ADM-06, ADM-10 and ADM-11–ADM-32 passed: 4 tests, 0 failures. These exercise preview mode; no authenticated hosted browser session was available, so they do not validate the secure UI against Supabase.
+- Current hosted target and credentials are not available for a safe preflight in this session. Prior records mention `sevctykxyfeojtmcqska` and a later replacement `xohrzvjhtqdxfqvdzomx`; no target substitution is made. No pooler connection, hosted history/schema read, dry run or migration was attempted. No hosted write, push, or deployment occurred.
+- Remaining production work includes persistent CRUD/RPC integrations for ADM-05/06/10 and ADM-11–ADM-32, domain migrations/security suites, authenticated Supabase verification, consolidated migration approval, and GitHub/Vercel delivery. No client-ready URL is verified.
+
 ## Super Admin continuation (14 December 2026)
 
 - Located the approved 74-page UI reference in Downloads and copied it to [docs/reference](docs/reference/Lokal_Market_UI_Screens_Patkar_Infotech.pdf). Read-only Supabase CLI inventory still exposes only `ogddcrzqlkolkkmxxzea`; the approved isolated project `sevctykxyfeojtmcqska` is not accessible under the current CLI profile. No remote operation was attempted.
