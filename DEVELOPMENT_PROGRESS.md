@@ -8,6 +8,12 @@
 - Current hosted target and credentials are not available for a safe preflight in this session. Prior records mention `sevctykxyfeojtmcqska` and a later replacement `xohrzvjhtqdxfqvdzomx`; no target substitution is made. No pooler connection, hosted history/schema read, dry run or migration was attempted. No hosted write, push, or deployment occurred.
 - Remaining production work includes persistent CRUD/RPC integrations for ADM-05/06/10 and ADM-11–ADM-32, domain migrations/security suites, authenticated Supabase verification, consolidated migration approval, and GitHub/Vercel delivery. No client-ready URL is verified.
 
+### ADM-11/12 booking operations candidate (14 December 2026)
+
+- Prepared `docs/migration-candidates/20261214090600_booking_operations.sql`, outside Supabase migration discovery. It adds participant-scoped booking reads, an AAL2 Super Admin cursor directory and history RPC, expected-state guarded confirm/cancel/reschedule actions, slot uniqueness, append-only booking events, audit triggers and immutable financial/service snapshots. It does not execute payments or expose direct writes.
+- Extended the disposable PGlite service/booking suite. `node tests/service-booking-pglite.mjs` passed the service and catalog checks plus booking owner isolation, admin role/AAL2 denial, history immutability, guarded transition rules, stale-state rejection, and audit capture.
+- This is a backend review candidate only. It has no customer booking-intake or provider assignment RPC, and the authenticated ADM-11/12 UI remains fail-closed until the migration is approved/deployed and server actions are connected. It depends on catalog/geography/service candidates and remains excluded from the active migration directory.
+
 ## Super Admin continuation (14 December 2026)
 
 - Located the approved 74-page UI reference in Downloads and copied it to [docs/reference](docs/reference/Lokal_Market_UI_Screens_Patkar_Infotech.pdf). Read-only Supabase CLI inventory still exposes only `ogddcrzqlkolkkmxxzea`; the approved isolated project `sevctykxyfeojtmcqska` is not accessible under the current CLI profile. No remote operation was attempted.
