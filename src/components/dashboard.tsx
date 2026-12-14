@@ -8,7 +8,7 @@ import { DataTable, EmptyState, StatCard, StatusBadge } from "./dashboard-ui";
 
 const columns = ["Provider", "Type", "Verification status", "Subscription plan", "Action"];
 
-export function Dashboard() {
+export function Dashboard({ secured }: { secured: boolean }) {
   const [zone, setZone] = useState<Zone>("All Zones");
   const [providers, setProviders] = useState(demoProviders);
   const [queueOnly, setQueueOnly] = useState(false);
@@ -33,7 +33,7 @@ export function Dashboard() {
     review.current?.showModal();
   }
 
-  return <AdminLayout zone={zone} onZoneChange={setZone} pending={pending}>
+  return <AdminLayout secured={secured} zone={zone} onZoneChange={setZone} pending={pending}>
     <div className="page-heading">
       <div><h1>LOKAL MARKET <span>— Admin Overview</span></h1>
         <p>Centralized metrics across customers, providers and subscriptions.</p></div>

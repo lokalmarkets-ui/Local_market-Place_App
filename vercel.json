@@ -1,0 +1,6 @@
+{
+  "framework": "nextjs",
+  "env": {
+    "LOKAL_PREVIEW_REQUIRED": "1"
+  }
+}

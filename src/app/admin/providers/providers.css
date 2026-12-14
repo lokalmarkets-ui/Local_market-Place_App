@@ -1,0 +1,43 @@
+.provider-heading { align-items: flex-start; gap: 16px; }
+.provider-types, .provider-filters, .provider-actions, .provider-result, .provider-identity {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.provider-types {
+  flex: none;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: white;
+}
+.provider-types button, .provider-filters button, .provider-actions button {
+  min-height: 33px;
+  border-radius: 20px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.provider-types button[aria-pressed="true"], .provider-filters button[aria-pressed="true"] {
+  background: #fbeaec;
+  color: var(--red-ink);
+}
+.provider-filters button, .provider-secondary { border: 1px solid var(--border); background: white; }
+.provider-primary { background: var(--red); color: white; }
+.provider-primary:hover { background: var(--red-ink); }
+.provider-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 16px; }
+.provider-result { flex-wrap: wrap; color: var(--muted); font-size: 12px; }
+.provider-stats .stat-card:first-child .stat-value { color: #217140; }
+.provider-directory .table-scroll { border-radius: inherit; }
+.provider-directory table { min-width: 880px; }
+.provider-identity { gap: 12px; }
+.provider-avatar { display: grid; flex: none; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #efeff1; color: #646670; }
+.provider-directory .provider-offline { background: #efeff1; color: #444651; }
+.provider-last-online { color: var(--muted); }
+.provider-dialog { width: min(430px, calc(100% - 28px)); padding: 20px; border: 1px solid var(--border); border-radius: 15px; background: white; color: var(--ink); }
+.provider-dialog::backdrop { background: #191c2370; }
+.provider-dialog h3 { margin: 14px 0 4px; font-weight: 700; }
+.provider-dialog p { margin-top: 5px; color: var(--muted); }
+@media (max-width: 1120px) { .provider-heading { flex-direction: column; } }
+@media (max-width: 600px) { .provider-filters { flex-wrap: wrap; } }

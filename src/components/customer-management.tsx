@@ -20,7 +20,7 @@ function CustomerAvatar({ customer }: { customer: Customer }) {
   return <span className="avatar customer-avatar" aria-hidden="true">{initials}</span>;
 }
 
-export function CustomerManagement() {
+export function CustomerManagement({ secured }: { secured: boolean }) {
   const [zone, setZone] = useState<Zone>("All Zones");
   const [query, setQuery] = useState("");
   const [activeFilter, setActiveFilter] = useState(0);
@@ -45,7 +45,7 @@ export function CustomerManagement() {
     drawer.current?.showModal();
   }
 
-  return <AdminLayout activePage="customers" zone={zone} onZoneChange={value => { setZone(value); setPage(1); }} pending={statistics[zone].pending}>
+  return <AdminLayout activePage="customers" secured={secured} zone={zone} onZoneChange={value => { setZone(value); setPage(1); }} pending={statistics[zone].pending}>
     <div className="page-heading customers-heading">
       <div>
         <h1>Customer Management</h1>

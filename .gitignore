@@ -7,3 +7,15 @@ coverage/
 next-env.d.ts
 .env*
 !.env.example
+.vercel/
+*.env
+*.pem
+*.key
+*.p12
+*.dump
+*.backup
+*.sql.gz
+provider-kyc/
+private-kyc/
+test-results/
+playwright-report/

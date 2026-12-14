@@ -1,19 +1,24 @@
 "use client";
 
 import {
-  Bell, CalendarDays, ChevronDown, CircleHelp, CreditCard, Headset, LayoutDashboard,
-  MapPin, Megaphone, PanelLeft, Settings, Shapes, Star, Store, UserRound, Wrench,
+  Bell, CalendarDays, ChevronDown, CircleHelp, CreditCard, Headset, LayoutDashboard, ShieldCheck,
+  MapPin, Megaphone, PanelLeft, Settings, Shapes, SlidersHorizontal, Star, Store, Tags, UserRound, Wrench,
 } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { signOut } from "../app/admin/auth-actions";
 import { admin, city, zones, type Zone } from "../data/dashboard";
 
 const modules = [
   { label: "Dashboard", icon: LayoutDashboard, href: "/" },
   { label: "Customers", icon: UserRound, href: "/admin/customers" },
-  { label: "Freelance Providers", icon: Wrench },
-  { label: "Professional Businesses", icon: Store },
-  { label: "Service Categories", icon: Shapes },
+  { label: "Providers & Workers", icon: Wrench, href: "/admin/providers" },
+  { label: "Professional Businesses", icon: Store, href: "/admin/businesses" },
+  { label: "Verification Queue", icon: ShieldCheck, href: "/admin/verification" },
+  { label: "Service Categories", icon: Shapes, href: "/admin/categories" },
+  { label: "Skills & Attributes", icon: Tags, href: "/admin/skills" },
+  { label: "Cities & Pincodes", icon: MapPin, href: "/admin/locations" },
+  { label: "Booking Rules", icon: SlidersHorizontal, href: "/admin/booking-configuration" },
   { label: "Bookings", icon: CalendarDays },
   { label: "Subscriptions", icon: CreditCard },
   { label: "Payments", icon: CreditCard },
@@ -23,10 +28,21 @@ const modules = [
   { label: "Admin Settings", icon: Settings },
 ];
 
-type AdminPage = "dashboard" | "customers";
+const pages = {
+  dashboard: { href: "/", title: "Dashboard" },
+  customers: { href: "/admin/customers", title: "Customers" },
+  providers: { href: "/admin/providers", title: "Providers & Workers" },
+  businesses: { href: "/admin/businesses", title: "Businesses" },
+  verification: { href: "/admin/verification", title: "Verification Queue" },
+  categories: { href: "/admin/categories", title: "Service Categories" },
+  skills: { href: "/admin/skills", title: "Skills & Attributes" },
+  locations: { href: "/admin/locations", title: "Cities & Pincodes" },
+  booking: { href: "/admin/booking-configuration", title: "Booking Rules" },
+};
+type AdminPage = keyof typeof pages;
 
-export function AdminSidebar({ collapsed, mobileOpen, activePage }: { collapsed: boolean; mobileOpen: boolean; activePage: AdminPage }) {
-  const activeHref = activePage === "dashboard" ? "/" : "/admin/customers";
+export function AdminSidebar({ collapsed, mobileOpen, activePage, secured }: { collapsed: boolean; mobileOpen: boolean; activePage: AdminPage; secured: boolean }) {
+  const activeHref = pages[activePage].href;
   return <aside id="admin-sidebar" className="sidebar" data-collapsed={collapsed} data-mobile-open={mobileOpen}>
     <div className="brand">
       <span className="brand-mark"><Store size={19} aria-hidden="true" /></span>
@@ -41,9 +57,9 @@ export function AdminSidebar({ collapsed, mobileOpen, activePage }: { collapsed:
         </span>}
       </li>)}</ul>
     </nav>
-    <div className="sidebar-profile" title={admin.name + " · " + admin.role}>
-      <span className="avatar" aria-hidden="true">{admin.initials}</span>
-      <div className="sidebar-copy"><strong>{admin.name}</strong><small>{admin.role}</small></div>
+    <div className="sidebar-profile" title={secured ? admin.role : admin.name + " · " + admin.role}>
+      <span className="avatar" aria-hidden="true">{secured ? "SA" : admin.initials}</span>
+      <div className="sidebar-copy"><strong>{secured ? admin.role : admin.name}</strong>{!secured && <small>{admin.role}</small>}</div>
     </div>
   </aside>;
 }
@@ -58,19 +74,23 @@ export function CitySelector({ zone, onZoneChange }: { zone: Zone; onZoneChange:
   </label>;
 }
 
-export function ProfileDropdown() {
+export function ProfileDropdown({ secured }: { secured: boolean }) {
   return <details className="popover">
     <summary className="profile-trigger" aria-label="Super Admin profile">
-      <span className="avatar" aria-hidden="true">{admin.initials}</span>
-      <span className="profile-name">{admin.name}<small>{admin.role}</small></span>
+      <span className="avatar" aria-hidden="true">{secured ? "SA" : admin.initials}</span>
+      <span className="profile-name">{secured ? admin.role : admin.name}{!secured && <small>{admin.role}</small>}</span>
       <ChevronDown size={14} aria-hidden="true" />
     </summary>
-    <div className="popover-panel"><strong>{admin.name}</strong><p>{admin.role}</p><p>Local demo session</p></div>
+    <div className="popover-panel">{secured
+      ? <form action={signOut}><button className="text-button" type="submit">Sign out</button></form>
+      : <><strong>{admin.name}</strong><p>{admin.role}</p><p>Local demo session</p></>}
+    </div>
   </details>;
 }
 
-export function AdminHeader({ expanded, onToggle, zone, onZoneChange, pending, title }: {
-  expanded: boolean; onToggle: () => void; zone: Zone; onZoneChange: (zone: Zone) => void; pending: number; title: string;
+export function AdminHeader({ expanded, onToggle, zone, onZoneChange, pending, title, secured, locationSelector }: {
+  locationSelector?: ReactNode;
+  expanded: boolean; onToggle: () => void; zone: Zone; onZoneChange: (zone: Zone) => void; pending: number; title: string; secured: boolean;
 }) {
   return <header className="admin-header">
     <div className="header-title">
@@ -79,19 +99,20 @@ export function AdminHeader({ expanded, onToggle, zone, onZoneChange, pending, t
       </button>
       <span>{title}</span>
     </div>
-    <CitySelector zone={zone} onZoneChange={onZoneChange} />
+    {locationSelector ?? <CitySelector zone={zone} onZoneChange={onZoneChange} />}
     <div className="header-actions">
       <details className="popover">
         <summary className="icon-button" aria-label="Notifications"><Bell size={19} aria-hidden="true" /></summary>
         <div className="popover-panel"><strong>Notifications</strong><p>{pending} demo providers awaiting verification or approval in this selection.</p></div>
       </details>
-      <ProfileDropdown />
+      <ProfileDropdown secured={secured} />
     </div>
   </header>;
 }
 
-export function AdminLayout({ children, zone, onZoneChange, pending, activePage = "dashboard" }: {
-  children: ReactNode; zone: Zone; onZoneChange: (zone: Zone) => void; pending: number; activePage?: AdminPage;
+export function AdminLayout({ children, zone, onZoneChange, pending, secured, activePage = "dashboard", locationSelector }: {
+  locationSelector?: ReactNode;
+  children: ReactNode; zone: Zone; onZoneChange: (zone: Zone) => void; pending: number; secured: boolean; activePage?: AdminPage;
 }) {
   const [compact, setCompact] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
@@ -122,15 +143,15 @@ export function AdminLayout({ children, zone, onZoneChange, pending, activePage 
   }
 
   return <div className="admin-layout">
-    {!compact && <AdminSidebar activePage={activePage} collapsed={collapsed} mobileOpen={false} />}
+    {!compact && <AdminSidebar activePage={activePage} secured={secured} collapsed={collapsed} mobileOpen={false} />}
     {compact && <dialog ref={drawer} className="mobile-drawer" aria-label="Admin navigation"
       onClose={() => { setMobileOpen(false); toggle.current?.querySelector("button")?.focus(); }}
       onClick={event => { if (event.target === event.currentTarget) setMobileOpen(false); }}>
       <button type="button" className="icon-button close-drawer" aria-label="Close sidebar" onClick={() => setMobileOpen(false)}><PanelLeft size={19} aria-hidden="true" /></button>
-      <AdminSidebar activePage={activePage} collapsed={false} mobileOpen={mobileOpen} />
+      <AdminSidebar activePage={activePage} secured={secured} collapsed={false} mobileOpen={mobileOpen} />
     </dialog>}
     <div className="admin-body">
-      <div ref={toggle}><AdminHeader title={activePage === "dashboard" ? "Dashboard" : "Customers"} expanded={compact ? mobileOpen : !collapsed} onToggle={toggleNavigation} zone={zone} onZoneChange={onZoneChange} pending={pending} /></div>
+      <div ref={toggle}><AdminHeader locationSelector={locationSelector} title={pages[activePage].title} secured={secured} expanded={compact ? mobileOpen : !collapsed} onToggle={toggleNavigation} zone={zone} onZoneChange={onZoneChange} pending={pending} /></div>
       <main className="dashboard-content" id="main-content">{children}</main>
       <footer className="preview-footer"><CircleHelp size={15} aria-hidden="true" /> Local development preview · Demo data resets on refresh</footer>
     </div>

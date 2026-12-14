@@ -1,0 +1,78 @@
+.cat { display:grid; grid-template-columns:minmax(0,1fr); gap:20px; font-size:13px; overflow-wrap:anywhere; }
+.cat-row,.cat-filters,.cat-search,.cat-primary,.cat-link,.cat-name { display:flex; align-items:center; gap:9px; }
+.cat-row,.cat-filters { flex-wrap:wrap; }
+.cat-row { justify-content:space-between; }
+.cat p,.cat small,.cat footer { color:var(--muted); }
+.cat header p { margin-top:5px; }
+.cat-primary,.cat-filters button,.cat-search,.cat-cancel,.cat dialog :is(input,select,textarea) { border-radius:10px; padding:9px 13px; border:1px solid var(--border); background:white; }
+.cat-primary { background:var(--red); color:white; font-weight:650; padding:11px 16px; }
+.cat-primary:hover { background:var(--red-ink); }
+.cat-filters button { font-weight:550; }
+.cat-filters b { margin-left:4px; }
+.cat-filters button[aria-pressed=true] { color:var(--red-ink); border-color:#f3cbd1; background:#fff0f2; }
+.cat-filters button:disabled { opacity:.5; cursor:default; }
+.cat-search { color:var(--muted); width:min(100%,310px); }
+.cat-search input { min-width:0; flex:1; color:var(--ink); }
+.cat .table-scroll { border:1px solid var(--border); border-radius:20px; background:white; }
+.cat table { min-width:0; table-layout:fixed; }
+.cat thead th { font-size:12px; font-weight:550; }
+.cat thead th:first-child { width:8%; }
+.cat thead th:nth-child(2) { width:29%; }
+.cat thead th:nth-child(4) { width:17%; }
+.cat thead th:last-child { width:13%; }
+.cat tbody :is(th,td) { padding-block:15px; font-size:13px; color:var(--ink); }
+.cat tbody tr:hover { background:#fcfcfd; }
+.cat button { text-align:left; }
+.cat :disabled { cursor:default; }
+.cat-link,.cat [role=alert] { color:var(--red-ink); font-weight:600; }
+.cat button:enabled:is(.cat-name,.cat-children,.cat-link):hover { color:var(--red-ink); text-decoration:underline; }
+.cat small { display:block; font-weight:400; font-size:11px; margin-top:3px; }
+.cat-name { font-weight:650; width:100%; }
+.cat-name span:last-child { min-width:0; }
+.cat-name span:last-child svg,.cat-children svg { display:inline; margin-left:5px; color:#747986; }
+.cat [data-tint],.cat [data-state] { display:inline-flex; align-items:center; border-radius:20px; font-size:12px; padding:4px 10px; white-space:nowrap; }
+.cat [data-tint="Rose Tint"] { color:#ad2135; background:#fcebee; }
+.cat [data-tint="Warm Amber"] { color:#92450d; background:#fff1e6; }
+.cat [data-tint="Mint Green"] { color:#14633b; background:#e7f5ec; }
+.cat [data-tint="Sky Blue"] { color:#18518c; background:#eaf3ff; }
+.cat [data-tint="Soft Violet"] { color:#68449c; background:#f1ebff; }
+.cat .cat-name [data-tint] { border-radius:11px; padding:9px; }
+.cat [data-state] { background:#eef0f4; color:#4c5261; font-weight:600; }
+.cat [data-state=Active] { background:#197744; color:white; }
+.cat [data-state=Inactive] { background:#fff0e5; color:#964008; }
+.cat [data-state]:enabled:hover { outline:2px solid #babfc8; outline-offset:2px; }
+.cat [role=status] { color:#14633b; }
+.cat dialog { max-height:92dvh; }
+.cat form,.cat form label,.cat-fields { display:grid; gap:14px; grid-template-columns:minmax(0,1fr); }
+.cat form label { gap:5px; font-weight:550; }
+.cat form :is(input,textarea,select) { font-weight:400; min-width:0; width:100%; }
+.cat-fields { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.cat h2 { font-size:19px; font-weight:700; }
+.cat form>p { margin:0; }
+.cat-cancel { margin-left:auto; }
+@media(max-width:1190px) {
+  .cat :is(th,td) { padding-inline:8px; }
+  .cat thead th { white-space:normal; }
+}
+@media(max-width:950px) {
+  .cat table,.cat tbody { display:block; }
+  .cat thead { position:absolute; clip-path:inset(50%); width:1px; overflow:hidden; }
+  .cat tr { display:grid; grid-template-columns:1fr auto; align-items:center; padding:12px 16px; }
+  .cat tbody tr:first-child { border:none; }
+  .cat tbody :is(th,td) { padding:5px 0; }
+  .cat tbody th { grid-column:1; grid-row:1; }
+  .cat td:first-child { grid-row:3; grid-column:2; text-align:right; color:var(--muted); }
+  .cat td:first-child::before { content:"Order "; }
+  .cat td:nth-child(3) { grid-column:1/-1; grid-row:2; }
+  .cat td:last-child { grid-column:2; grid-row:1; text-align:right; }
+  .cat footer { justify-content:center; }
+  .cat-search { width:100%; }
+}
+@media(max-width:540px) {
+  .cat { gap:14px; }
+  .cat-filters { gap:5px; }
+  .cat-filters button { padding:8px; font-size:12px; }
+  .cat-filters b { margin:0; }
+  .cat dialog { padding:15px; }
+  .cat dialog select { padding-inline:5px; }
+}
